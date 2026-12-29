@@ -29,8 +29,14 @@ describe('settle cases from spec', () => {
     const text = buildShareText(s, 'es');
     expect(text).toContain('Alguien (1) → Ana: $ 15.000,00');
     expect(text).toContain('Alguien (2) → Beto: $ 15.000,00');
+    expect(text).toContain('Personas: 4 (2 con nombre, 2 sin nombre)');
+    expect(text).not.toContain('2 Alguien');
     expect(text).toContain('2 personas sin nombre ponen $ 15.000,00 cada una.');
     expect(text).not.toContain('deben pagar a Ana');
+    const en = buildShareText(s, 'en');
+    expect(en).toContain('People: 4 (2 named, 2 unnamed)');
+    expect(en).toContain('Someone (1) → Ana');
+    expect(en).not.toContain('2 Someone');
   });
 
   it('2: remainder cents Ana 6000, Beto 4000, Caro 0', () => {

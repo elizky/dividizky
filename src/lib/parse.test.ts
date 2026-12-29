@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseAmount, parseCount, parseName } from './parse';
+import { graphemeCount, parseAmount, parseCount, parseName, reformatPaid } from './parse';
 
 describe('parseAmount ES', () => {
   const es = (v: string) => parseAmount(v, 'es');
@@ -113,6 +113,17 @@ describe('parseName', () => {
   it('rejects over 40 graphemes', () => {
     expect(parseName('a'.repeat(41))).toEqual({ ok: false, error: 'tooLong' });
     expect(parseName('a'.repeat(40))).toEqual({ ok: true, name: 'a'.repeat(40) });
+  });
+  it('counts emoji clusters as one grapheme via Intl.Segmenter', () => {
+    const family = '👨‍👩‍👧‍👦';
+    expect(graphemeCount(family)).toBe(1);
+    expect(parseName(family.repeat(40)).ok).toBe(true);
+    expect(parseName(family.repeat(41))).toEqual({ ok: false, error: 'tooLong' });
+  });
+  it('reformats a valid ES amount into EN from cents', () => {
+    expect(reformatPaid('10.000,50', 'es', 'en')).toBe('10,000.50');
+    expect(reformatPaid('10,000.50', 'en', 'es')).toBe('10.000,50');
+    expect(reformatPaid('1,234', 'es', 'en')).toBe('1,234');
   });
   it('rejects control and angle brackets', () => {
     expect(parseName('Ana<script>')).toEqual({ ok: false, error: 'invalid' });

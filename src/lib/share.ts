@@ -13,14 +13,14 @@ export function buildShareText(settlement: Settlement, locale: Locale): string {
   if (locale === 'en') {
     lines.push(`Total: ${fmt(settlement.total)}`);
     lines.push(
-      `People: ${settlement.n} (${namedCount} named${anonCount ? `, ${anonCount} Someone` : ''})`
+      `People: ${settlement.n} (${namedCount} named${anonCount ? `, ${anonCount} unnamed` : ''})`
     );
     lines.push(`Each person pays: ${fmt(shownEach)}`);
     lines.push('', '*Who pays whom*');
   } else {
     lines.push(`Total: ${fmt(settlement.total)}`);
     lines.push(
-      `Personas: ${settlement.n} (${namedCount} con nombre${anonCount ? `, ${anonCount} Alguien` : ''})`
+      `Personas: ${settlement.n} (${namedCount} con nombre${anonCount ? `, ${anonCount} sin nombre` : ''})`
     );
     lines.push(`Cada persona pone: ${fmt(shownEach)}`);
     lines.push('', '*Quién le paga a quién*');

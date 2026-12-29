@@ -93,17 +93,28 @@ export function parseCount(raw: unknown): ParseCountResult {
   return { ok: true, n };
 }
 
+export function graphemeCount(s: string): number {
+  return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s)].length;
+}
+
 export function parseName(raw: unknown): ParseNameResult {
   const s = String(raw ?? '')
     .normalize('NFC')
     .replace(/\s+/g, ' ')
     .trim();
   if (s === '') return { ok: false, error: 'empty' };
-  if ([...s].length > 40) return { ok: false, error: 'tooLong' };
-  if (/[\u0000-\u001F\u007F\u200B-\u200F\u202A-\u202E<>]/.test(s)) {
+  if (graphemeCount(s) > 40) return { ok: false, error: 'tooLong' };
+  if (/[\u0000-\u001F\u007F\u200B-\u200C\u200E-\u200F\u202A-\u202E<>]/.test(s)) {
     return { ok: false, error: 'invalid' };
   }
   return { ok: true, name: s };
+}
+
+export function reformatPaid(raw: string, from: Locale, to: Locale): string {
+  if (raw.trim() === '') return raw;
+  const parsed = parseAmount(raw, from);
+  if (!parsed.ok) return raw;
+  return formatAmountInput(parsed.cents, to);
 }
 
 export function formatCents(cents: number, locale: Locale): string {

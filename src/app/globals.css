@@ -39,6 +39,7 @@
     background: #1c1c1c;
     color: #ededed;
     color-scheme: dark;
+    line-height: normal;
   }
 
   body {
@@ -46,6 +47,7 @@
     background: #1c1c1c;
     color: #ededed;
     font-family: var(--font-sans);
+    line-height: normal;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -68,9 +70,15 @@
       background-color 150ms ease;
   }
 
-  input:focus-visible {
+  input:focus-visible,
+  button:focus-visible {
     border-color: #4a4a4a;
     box-shadow: 0 0 0 3px rgba(237, 237, 237, 0.08);
+  }
+
+  .row-leave {
+    opacity: 0;
+    transition: opacity 120ms ease;
   }
 
   .font-mono {
@@ -125,6 +133,10 @@
     .press-add:active,
     .press-step:active {
       transform: none;
+    }
+    .row-leave {
+      transition: none;
+      opacity: 1;
     }
   }
 }

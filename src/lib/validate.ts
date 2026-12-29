@@ -14,6 +14,10 @@ export type FormErrors = {
 
 export const MAX_NAMED = 50;
 
+export function isRowBlank(row: Row): boolean {
+  return row.name.trim() === '' && row.paid.trim() === '';
+}
+
 export function validateForm(
   rows: Row[],
   anonRaw: string,
@@ -27,6 +31,7 @@ export function validateForm(
   }
 
   rows.forEach((row, i) => {
+    if (isRowBlank(row) && rows.length > 1) return;
     const name = parseName(row.name);
     const paid = parseAmount(row.paid, locale);
     if (!name.ok) errors.rows[i].name = name.error;

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import Header from './Header';
 import LoadView from './LoadView';
@@ -8,12 +8,17 @@ import ResultView from './ResultView';
 import ConfirmReset from './ConfirmReset';
 import Footer from './Footer';
 import { clearDraft, draftHasData, emptyRows, loadDraft, saveDraft, type DraftView } from '@/lib/draft';
-import { validateForm, type FormErrors, type Row } from '@/lib/validate';
+import { isRowBlank, validateForm, type FormErrors, type Row } from '@/lib/validate';
+import { parseAmount, parseCount, parseName, reformatPaid } from '@/lib/parse';
 import { settle, type Settlement } from '@/lib/settle';
 import type { Locale } from '@/lib/locale';
 
+export type FieldTarget = { row: number; key: 'name' | 'paid' } | { key: 'anon' };
+
 export default function HomeComponent() {
   const locale = useLocale() as Locale;
+  const prevLocale = useRef<Locale | null>(null);
+  const startOverRef = useRef<HTMLButtonElement | null>(null);
   const [rows, setRows] = useState<Row[]>(emptyRows());
   const [anon, setAnon] = useState('0');
   const [view, setView] = useState<DraftView>('carga');
@@ -26,13 +31,17 @@ export default function HomeComponent() {
   useEffect(() => {
     const draft = loadDraft();
     if (draft && draftHasData(draft)) {
+      const nextRows = draft.rows.map((row) => ({
+        ...row,
+        paid: reformatPaid(row.paid, locale, locale),
+      }));
       // Client-only restore from localStorage; the server render has no draft.
       /* eslint-disable react-hooks/set-state-in-effect */
-      setRows(draft.rows);
+      setRows(nextRows);
       setAnon(draft.anon);
       setShowDraft(true);
       if (draft.view === 'resultado') {
-        const parsed = validateForm(draft.rows, draft.anon, locale);
+        const parsed = validateForm(nextRows, draft.anon, locale);
         if (parsed.ok) {
           setSettlement(settle(parsed.people, parsed.anon));
           setView('resultado');
@@ -41,9 +50,21 @@ export default function HomeComponent() {
       /* eslint-enable react-hooks/set-state-in-effect */
     }
     setReady(true);
+    prevLocale.current = locale;
     // Restore once per visit; locale only formats the restored data.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (prevLocale.current === null) {
+      prevLocale.current = locale;
+      return;
+    }
+    if (prevLocale.current === locale) return;
+    const from = prevLocale.current;
+    prevLocale.current = locale;
+    setRows((current) => current.map((row) => ({ ...row, paid: reformatPaid(row.paid, from, locale) })));
+  }, [locale]);
 
   useEffect(() => {
     if (!ready) return;
@@ -54,6 +75,9 @@ export default function HomeComponent() {
     const parsed = validateForm(rows, anon, locale);
     if (!parsed.ok) {
       setErrors(parsed.errors);
+      requestAnimationFrame(() => {
+        document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+      });
       return;
     }
     setErrors(null);
@@ -78,23 +102,55 @@ export default function HomeComponent() {
     setConfirmOpen(false);
   };
 
-  const revalidate = (nextRows: Row[], nextAnon: string) => {
-    if (!errors) {
-      setRows(nextRows);
-      setAnon(nextAnon);
-      return;
-    }
-    const parsed = validateForm(nextRows, nextAnon, locale);
+  const revalidateField = (nextRows: Row[], nextAnon: string, target: FieldTarget) => {
     setRows(nextRows);
     setAnon(nextAnon);
-    setErrors(parsed.ok ? null : parsed.errors);
+    if (!errors) return;
+    const next: FormErrors = {
+      ...errors,
+      rows: nextRows.map((_, i) => ({ ...errors.rows[i] })),
+    };
+    if (target.key === 'anon') {
+      const parsed = parseCount(nextAnon);
+      next.anon = parsed.ok ? undefined : parsed.error;
+    } else {
+      const row = nextRows[target.row];
+      if (!row) return;
+      if (isRowBlank(row) && nextRows.length > 1) {
+        next.rows[target.row] = {};
+      } else if (target.key === 'name') {
+        const parsed = parseName(row.name);
+        next.rows[target.row] = {
+          ...next.rows[target.row],
+          name: parsed.ok ? undefined : parsed.error,
+        };
+      } else {
+        const parsed = parseAmount(row.paid, locale);
+        next.rows[target.row] = {
+          ...next.rows[target.row],
+          paid: parsed.ok ? undefined : parsed.error,
+        };
+      }
+    }
+    const hasField = next.rows.some((r) => r.name || r.paid) || !!next.anon;
+    if (!hasField && !next.form) {
+      setErrors(null);
+      return;
+    }
+    next.summary = hasField || !!next.form;
+    setErrors(next);
+  };
+
+  const openReset = (btn: HTMLButtonElement | null) => {
+    startOverRef.current = btn;
+    setConfirmOpen(true);
   };
 
   return (
     <div className='flex min-h-dvh flex-col'>
       <Header />
       {view === 'resultado' && settlement ? (
-        <ResultView settlement={settlement} onEdit={edit} onStartOver={() => setConfirmOpen(true)} />
+        <ResultView settlement={settlement} onEdit={edit} onStartOver={openReset} />
       ) : (
         <LoadView
           rows={rows}
@@ -103,13 +159,18 @@ export default function HomeComponent() {
           errors={errors}
           onRows={setRows}
           onAnon={setAnon}
-          onRevalidate={revalidate}
+          onRevalidate={revalidateField}
           onCalculate={calculate}
-          onStartOver={() => setConfirmOpen(true)}
+          onStartOver={openReset}
         />
       )}
       <Footer />
-      <ConfirmReset open={confirmOpen} onOpenChange={setConfirmOpen} onConfirm={reset} />
+      <ConfirmReset
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        onConfirm={reset}
+        returnFocusRef={startOverRef}
+      />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import type { RefObject } from 'react';
 import { useTranslations } from 'next-intl';
 import {
   AlertDialog,
@@ -16,14 +17,20 @@ type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onConfirm: () => void;
+  returnFocusRef: RefObject<HTMLButtonElement | null>;
 };
 
-export default function ConfirmReset({ open, onOpenChange, onConfirm }: Props) {
+export default function ConfirmReset({ open, onOpenChange, onConfirm, returnFocusRef }: Props) {
   const t = useTranslations('Load');
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent>
+      <AlertDialogContent
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          returnFocusRef.current?.focus();
+        }}
+      >
         <AlertDialogHeader>
           <AlertDialogTitle>{t('confirmTitle')}</AlertDialogTitle>
           <AlertDialogDescription>{t('confirmBody')}</AlertDialogDescription>

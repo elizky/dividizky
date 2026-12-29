@@ -45,7 +45,7 @@ export default function Header() {
             aria-current={locale === code}
             onClick={() => setLocale(code)}
             className={cn(
-              'press rounded-[7px] px-[11px] py-2.5 font-mono text-xs leading-none uppercase',
+              'press min-h-11 min-w-11 rounded-[7px] px-[11px] py-2.5 font-mono text-xs leading-none uppercase focus-visible:border-[#4A4A4A] focus-visible:shadow-[0_0_0_3px_rgba(237,237,237,0.08)]',
               locale === code ? 'bg-accent text-foreground' : 'text-muted-foreground'
             )}
           >

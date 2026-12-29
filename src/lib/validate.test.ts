@@ -24,8 +24,8 @@ describe('validateForm', () => {
     if (!r.ok) expect(r.errors.anon).toBe('integer');
   });
 
-  it('rejects a blank row that was added in the middle', () => {
-    const r = validateForm(
+  it('ignores a fully empty extra row and still errors a half-filled one', () => {
+    const skipped = validateForm(
       [
         { name: 'Ana', paid: '10' },
         { name: '', paid: '' },
@@ -34,10 +34,33 @@ describe('validateForm', () => {
       '0',
       'es'
     );
-    expect(r.ok).toBe(false);
-    if (!r.ok) {
-      expect(r.errors.rows[1].name).toBe('empty');
-      expect(r.errors.rows[1].paid).toBe('empty');
+    expect(skipped.ok).toBe(true);
+    if (skipped.ok) expect(skipped.people).toHaveLength(2);
+
+    const spaces = validateForm(
+      [
+        { name: 'Ana', paid: '10' },
+        { name: '   ', paid: '  ' },
+        { name: 'Beto', paid: '10' },
+      ],
+      '0',
+      'es'
+    );
+    expect(spaces.ok).toBe(true);
+
+    const half = validateForm(
+      [
+        { name: 'Ana', paid: '10' },
+        { name: '', paid: '5' },
+        { name: 'Beto', paid: '10' },
+      ],
+      '0',
+      'es'
+    );
+    expect(half.ok).toBe(false);
+    if (!half.ok) {
+      expect(half.errors.rows[1].name).toBe('empty');
+      expect(half.errors.rows[1].paid).toBeUndefined();
     }
   });
 
