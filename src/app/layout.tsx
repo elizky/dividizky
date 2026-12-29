@@ -3,7 +3,6 @@ import localFont from 'next/font/local';
 import { headers } from 'next/headers';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
-import Script from 'next/script';
 import './globals.css';
 import { requestHost, shouldNoindex, SITE_URL } from '@/lib/site';
 
@@ -110,12 +109,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
-        <Script
-          src='https://cloud.umami.is/script.js'
-          data-website-id='b555fbdb-ec1e-4630-805d-7ea68d4266e9'
-          strategy='afterInteractive'
-          nonce={nonce}
-        />
       </body>
     </html>
   );
