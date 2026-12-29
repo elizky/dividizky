@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server';
 import { proxy } from './proxy';
 
 const PRODUCTION_CSP =
-  "default-src 'self'; script-src 'self' 'nonce-X' 'strict-dynamic' https://cloud.umami.is; connect-src 'self' https://cloud.umami.is https://gateway.umami.is; style-src 'self' 'nonce-X'; style-src-attr 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;";
+  "default-src 'self'; script-src 'self' 'nonce-X' 'strict-dynamic'; connect-src 'self'; style-src 'self' 'nonce-X'; style-src-attr 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;";
 
 function cspOf(env: 'production' | 'development') {
   vi.stubEnv('NODE_ENV', env);
