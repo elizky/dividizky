@@ -123,7 +123,7 @@ export default function ResultView({ settlement, onEdit, onStartOver }: Props) {
           href={wa}
           target='_blank'
           rel='noopener'
-          className='inline-flex h-[52px] items-center justify-center gap-2.5 rounded-[10px] bg-primary text-base font-semibold text-primary-foreground'
+          className='press hover-primary inline-flex h-[52px] items-center justify-center gap-2.5 rounded-[10px] bg-primary text-base font-semibold text-primary-foreground'
         >
           <WhatsAppIcon />
           {t('whatsapp')}
@@ -132,7 +132,7 @@ export default function ResultView({ settlement, onEdit, onStartOver }: Props) {
           <button
             type='button'
             onClick={onEdit}
-            className='inline-flex h-[52px] items-center justify-center gap-2 rounded-[10px] border border-border bg-secondary text-[15px] font-medium'
+            className='press hover-secondary inline-flex h-[52px] items-center justify-center gap-2 rounded-[10px] border border-border bg-secondary text-[15px] font-medium'
           >
             <Pencil className='size-4' />
             {t('edit')}
@@ -141,8 +141,8 @@ export default function ResultView({ settlement, onEdit, onStartOver }: Props) {
             type='button'
             onClick={copy}
             className={cn(
-              'inline-flex h-[52px] items-center justify-center gap-2 rounded-[10px] border border-border bg-secondary text-[15px] font-medium',
-              copied && 'border-transparent bg-primary/15 text-primary'
+              'press inline-flex h-[52px] items-center justify-center gap-2 rounded-[10px] border border-border bg-secondary text-[15px] font-medium',
+              copied ? 'border-transparent bg-primary/15 text-primary' : 'hover-secondary'
             )}
           >
             {copied ? <Check className='size-[18px]' /> : <Copy className='size-[18px]' />}
@@ -152,7 +152,7 @@ export default function ResultView({ settlement, onEdit, onStartOver }: Props) {
         <button
           type='button'
           onClick={onStartOver}
-          className='inline-flex h-11 items-center justify-center rounded-[10px] text-base font-medium text-muted-foreground'
+          className='press hover-ghost inline-flex h-11 items-center justify-center rounded-[10px] text-base font-medium text-muted-foreground'
         >
           {t('startOver')}
         </button>

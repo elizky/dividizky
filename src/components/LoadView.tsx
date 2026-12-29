@@ -129,7 +129,7 @@ export default function LoadView({
                     aria-label={t('name')}
                     placeholder={t('namePlaceholder')}
                     value={row.name}
-                    maxLength={80}
+                    maxLength={40}
                     aria-invalid={!!nameErr}
                     className={cn(
                       'h-12 w-full rounded-[10px] border border-border bg-secondary px-3.5 text-base outline-none',
@@ -174,7 +174,7 @@ export default function LoadView({
                 </div>
                 <button
                   type='button'
-                  className='inline-flex h-12 w-11 items-center justify-center rounded-[10px] text-muted-foreground'
+                  className='press hover-surface inline-flex h-12 w-11 items-center justify-center rounded-[10px] text-muted-foreground'
                   aria-label={t('remove', { name: row.name.trim() || t('namePlaceholder') })}
                   onClick={() => removeRow(index)}
                 >
@@ -188,7 +188,7 @@ export default function LoadView({
           type='button'
           onClick={addRow}
           disabled={!canAdd}
-          className='mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-[10px] border border-dashed border-[#3A3A3A] text-[15px] font-medium disabled:opacity-50'
+          className='press-add hover-surface mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-[10px] border border-dashed border-[#3A3A3A] text-[15px] font-medium disabled:opacity-50'
         >
           <Plus className='size-4' />
           {t('add')}
@@ -215,7 +215,7 @@ export default function LoadView({
               aria-label='-'
               disabled={anonN <= 0}
               onClick={() => bumpAnon(-1)}
-              className='h-[46px] w-11 rounded-[10px] text-xl disabled:text-[#555]'
+              className='press-step h-[46px] w-11 rounded-[10px] text-xl disabled:text-[#555]'
             >
               −
             </button>
@@ -237,7 +237,7 @@ export default function LoadView({
               aria-label='+'
               disabled={anonN >= 50}
               onClick={() => bumpAnon(1)}
-              className='h-[46px] w-11 rounded-[10px] text-xl disabled:text-[#555]'
+              className='press-step h-[46px] w-11 rounded-[10px] text-xl disabled:text-[#555]'
             >
               +
             </button>
@@ -252,7 +252,7 @@ export default function LoadView({
         <button
           type='button'
           onClick={onCalculate}
-          className='inline-flex h-[52px] items-center justify-center rounded-[10px] bg-primary text-base font-semibold text-primary-foreground'
+          className='press hover-primary inline-flex h-[52px] items-center justify-center rounded-[10px] bg-primary text-base font-semibold text-primary-foreground'
         >
           {t('calculate')}
         </button>
@@ -260,7 +260,7 @@ export default function LoadView({
           <button
             type='button'
             onClick={onStartOver}
-            className='inline-flex h-11 items-center justify-center rounded-[10px] text-base font-medium text-muted-foreground'
+            className='press hover-ghost inline-flex h-11 items-center justify-center rounded-[10px] text-base font-medium text-muted-foreground'
           >
             {t('startOver')}
           </button>

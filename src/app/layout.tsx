@@ -1,11 +1,26 @@
 import type { Metadata } from 'next';
-import { Jura } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
 import Script from 'next/script';
 
-const jura = Jura({ subsets: ['latin'] });
+const schibsted = localFont({
+  src: [
+    { path: '../fonts/SchibstedGrotesk-400.ttf', weight: '400', style: 'normal' },
+    { path: '../fonts/SchibstedGrotesk-500.ttf', weight: '500', style: 'normal' },
+    { path: '../fonts/SchibstedGrotesk-600.ttf', weight: '600', style: 'normal' },
+    { path: '../fonts/SchibstedGrotesk-700.ttf', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-schibsted',
+  display: 'swap',
+});
+
+const jetbrains = localFont({
+  src: '../fonts/JetBrainsMono-VariableFont_wght.ttf',
+  variable: '--font-jetbrains',
+  display: 'swap',
+});
 
 const siteUrl = 'https://dividizky.izky.dev';
 
@@ -53,14 +68,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className='dark'>
+    <html lang={locale} className={`dark ${schibsted.variable} ${jetbrains.variable}`}>
       <Script
         async
         defer
         src='https://cloud.umami.is/script.js'
         data-website-id='b555fbdb-ec1e-4630-805d-7ea68d4266e9'
       />
-      <body className={jura.className}>
+      <body className='font-sans antialiased'>
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
       </body>
     </html>

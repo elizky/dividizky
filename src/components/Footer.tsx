@@ -5,7 +5,7 @@ export default function Footer() {
   const t = useTranslations('Footer');
 
   return (
-    <footer className='px-5 py-5 text-center font-mono text-xs text-muted-foreground'>
+    <footer className='px-5 py-5 text-center font-mono text-xs text-annot'>
       {t('createdBy')}{' '}
       <Link href='https://izky.dev/' target='_blank' rel='noopener' className='hover:underline'>
         {t('izky')}

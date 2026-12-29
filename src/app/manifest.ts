@@ -1,14 +1,14 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Dividizky',
     short_name: 'Dividizky',
-    description: 'Easily and fairly calculate how to divide expenses between a group of people with Dividizky',
+    description: 'Dividí gastos entre un grupo. Cargá quién pagó y cuánto; te decimos quién le paga a quién.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0d0b0a',
-    theme_color: '#0d0b0a',
+    background_color: '#1C1C1C',
+    theme_color: '#1C1C1C',
     icons: [
       {
         src: '/favicon.ico',
