@@ -1,8 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Controller, useForm } from 'react-hook-form';
-import * as z from 'zod';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Divide, PersonStanding, Trash } from 'lucide-react';
 import { Button } from './ui/button';
@@ -10,22 +9,29 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
-import { emptyForm, FormProps, getFormSchema, validateInput, maskAmount } from '@/lib/utils';
+import {
+  emptyForm,
+  FormProps,
+  FormValues,
+  getFormSchema,
+  validateInput,
+  maskAmount,
+} from '@/lib/utils';
 
 export default function FormComponent({ people, setPeople, calculate }: FormProps) {
   const [formattedExpenses, setFormattedExpenses] = useState<{ [index: number]: string }>({});
   const t = useTranslations('FormComponent');
   const formSchema = getFormSchema();
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema) as never,
     defaultValues: {
       people,
       additionalPeople: 0,
     },
   });
 
-  const peopleWatcher = form.watch('people');
+  const peopleWatcher = useWatch({ control: form.control, name: 'people' }) ?? people;
 
   const handleAddPerson = async (event: React.MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
@@ -86,7 +92,7 @@ export default function FormComponent({ people, setPeople, calculate }: FormProp
     setFormattedExpenses({});
   };
 
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+  const onSubmit = async (values: FormValues) => {
     const { people, additionalPeople } = values;
     const totalPeople = people.length + additionalPeople;
 

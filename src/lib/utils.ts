@@ -40,7 +40,7 @@ export interface FormProps {
 export interface ResultProps {
   result: ExpenseResult | null;
   setPeople: (people: Person[]) => void;
-  setResult: (arg0: any) => void;
+  setResult: (result: ExpenseResult | null) => void;
 }
 
 export interface FormValues {
@@ -61,17 +61,13 @@ export const getFormSchema = () => {
   return z.object({
     people: z.array(
       z.object({
-        name: z.string().trim().min(1, { message: 'Must enter something' }).max(100),
+        name: z.string().trim().min(1, { error: 'Must enter something' }).max(100),
         expense: z.coerce
-          .number({
-            required_error: 'Is required',
-          })
-          .positive({
-            message: 'Please enter a number bigger than 0 ',
-          }),
+          .number({ error: 'Is required' })
+          .positive({ error: 'Please enter a number bigger than 0 ' }),
       })
     ),
-    additionalPeople: z.coerce.number().min(0, 'Must be a positive number'),
+    additionalPeople: z.coerce.number().min(0, { error: 'Must be a positive number' }),
   });
 };
 
@@ -180,7 +176,21 @@ export const maskAmount = (value: string) => {
 export const toCapitalize = (str: string) => str[0].toUpperCase() + str.slice(1);
 
 // SHARE BTN
-export const generateWhatsAppMessage = (result: ExpenseResult, t: any) => {
+export const generateWhatsAppMessage = (
+  result: ExpenseResult,
+  t: {
+    orderizky: string;
+    date: string;
+    orderDetails: string;
+    totalExpense: string;
+    totalParticipants: string;
+    totalPerParticipant: string;
+    balances: string;
+    paymentDetails: string;
+    paymentDetails2: string;
+    anonymousPayment: string;
+  }
+) => {
   const lineSeparator = '\n';
 
   let orderDetails =
