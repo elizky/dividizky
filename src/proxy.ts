@@ -8,7 +8,7 @@ export function proxy(request: NextRequest) {
     default-src 'self';
     script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://cloud.umami.is${isDev ? " 'unsafe-eval'" : ''};
     connect-src 'self' https://cloud.umami.is https://gateway.umami.is;
-    style-src 'self' 'nonce-${nonce}';
+    style-src 'self' ${isDev ? "'unsafe-inline'" : `'nonce-${nonce}'`};
     style-src-attr 'unsafe-inline';
     img-src 'self' blob: data:;
     font-src 'self';
