@@ -1,0 +1,10 @@
+# Dividizky
+
+> Split shared expenses in a group. Add who paid and how much; Dividizky tells you who pays whom.
+
+Canonical URL: https://dividizky.izky.dev
+
+- No accounts and no database. Settlement runs in the browser.
+- Languages: Spanish (default) and English, chosen with a cookie (`NEXT_LOCALE`), not a URL path. There are no `/en` routes and no hreflang.
+- Currency shown as ARS. Amounts are parsed with es-AR or en-US separators.
+- Anonymous participants are labeled Alguien / Someone.

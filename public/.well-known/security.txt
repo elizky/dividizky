@@ -1,0 +1,4 @@
+Contact: https://github.com/elizky/dividizky/security/advisories/new
+Expires: 2027-12-29T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://dividizky.izky.dev/.well-known/security.txt

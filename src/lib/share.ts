@@ -44,7 +44,11 @@ export function buildShareText(settlement: Settlement, locale: Locale): string {
   else if (grouping) lines.push('', grouping);
 
   lines.push('');
-  lines.push(locale === 'en' ? 'Calculated with dividizky.izky.dev' : 'Calculado con dividizky.izky.dev');
+  lines.push(
+    locale === 'en'
+      ? 'Calculated with https://dividizky.izky.dev'
+      : 'Calculado con https://dividizky.izky.dev'
+  );
   return lines.join('\n');
 }
 

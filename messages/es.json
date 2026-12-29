@@ -1,7 +1,20 @@
 {
   "meta": {
-    "title": "Dividizky",
-    "description": "Dividí gastos entre un grupo. Cargá quién pagó y cuánto; te decimos quién le paga a quién."
+    "title": "Dividizky — Dividí gastos entre amigos",
+    "description": "Dividí gastos entre un grupo. Cargá quién pagó y cuánto; Dividizky te dice quién le paga a quién.",
+    "keywords": "dividir gastos, repartir cuentas, expense splitter, who paid what, gastos compartidos"
+  },
+  "Seo": {
+    "howTitle": "Cómo funciona",
+    "howBody": "Dividizky reparte una cuenta entre las personas que participaron. No hay cuentas ni base de datos: el cálculo corre en tu navegador.",
+    "how1": "Anotá quién pagó y cuánto, en pesos.",
+    "how2": "Si alguien no pagó, sumalo sin nombre o con 0.",
+    "how3": "Calculá: te dice quién le transfiere a quién, para copiar o mandar por WhatsApp."
+  },
+  "NotFound": {
+    "title": "Esta página no existe",
+    "body": "El enlace está mal o la página se movió.",
+    "home": "Volver a Dividizky"
   },
   "Header": {
     "brand": "Dividizky",
@@ -14,7 +27,7 @@
   "Load": {
     "title": "Dividí los gastos",
     "lead": "Cargá quién pagó y cuánto. Te decimos quién le paga a quién.",
-    "draft": "Retomamos lo que habías cargado.",
+    "draft": "Retomamos lo que habías cargado. Los nombres y montos quedan solo en este navegador.",
     "whoPaid": "Quién pagó",
     "peopleCount": "{count, plural, one {# persona} other {# personas}}",
     "name": "Nombre",

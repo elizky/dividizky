@@ -150,11 +150,11 @@ export function anonGroupingNote(settlement: Settlement, locale: Locale): string
   const amount = formatCents(anons[0].share, locale);
   if (locale === 'en') {
     return anons.length === 1
-      ? `1 unnamed person pays ${amount}`
+      ? `Someone pays ${amount}`
       : `${anons.length} unnamed people pay ${amount} each.`;
   }
   return anons.length === 1
-    ? `1 persona sin nombre pone ${amount}`
+    ? `Alguien pone ${amount}`
     : `${anons.length} personas sin nombre ponen ${amount} cada una.`;
 }
 

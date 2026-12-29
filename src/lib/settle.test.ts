@@ -67,6 +67,9 @@ describe('settle cases from spec', () => {
     ]);
     const text = buildShareText(s, 'es');
     expect(text).toContain('Alguien → Ana: $ 250,00');
+    expect(text).toContain('Alguien pone $ 750,00');
+    expect(text).not.toContain('1 persona sin nombre');
+    expect(text).toContain('https://dividizky.izky.dev');
     expect(text).not.toContain('deben pagar a Ana $ 750');
   });
 

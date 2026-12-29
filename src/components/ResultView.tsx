@@ -53,7 +53,7 @@ export default function ResultView({ settlement, onEdit, onStartOver }: Props) {
   return (
     <main className='mx-auto w-full max-w-[480px] flex-1 px-5 pb-12 pt-10 lg:max-w-[520px] lg:pt-[72px]'>
       <div className='mb-7 border-b border-border pb-7'>
-        <p className='mb-1.5 text-[15px] text-muted-foreground'>{t('each')}</p>
+        <h1 className='mb-1.5 text-[15px] font-normal text-muted-foreground'>{t('each')}</h1>
         <p className='m-0 font-mono text-[46px] leading-none font-medium tracking-[-0.03em] lg:text-[56px]'>
           <span className='mr-1.5 align-[6px] text-[30px] font-normal tracking-normal text-muted-foreground'>
             {hero.currency}
