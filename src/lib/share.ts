@@ -1,5 +1,5 @@
 import { formatCents, type Locale } from './parse';
-import { displayName, remainderNote, type Settlement } from './settle';
+import { anonGroupingNote, displayName, remainderNote, type Settlement } from './settle';
 
 export function buildShareText(settlement: Settlement, locale: Locale): string {
   const fmt = (c: number) => formatCents(c, locale);
@@ -39,7 +39,9 @@ export function buildShareText(settlement: Settlement, locale: Locale): string {
   }
 
   const rem = remainderNote(settlement, locale);
+  const grouping = anonGroupingNote(settlement, locale);
   if (rem) lines.push('', rem);
+  else if (grouping) lines.push('', grouping);
 
   lines.push('');
   lines.push(locale === 'en' ? 'Calculated with dividizky.izky.dev' : 'Calculado con dividizky.izky.dev');

@@ -37,6 +37,7 @@ export default function LoadView({
   const locale = useLocale() as Locale;
   const filled = rows.filter((r) => r.name.trim() || r.paid.trim()).length;
   const hasData = filled > 0 || (anon.trim() !== '' && anon.trim() !== '0');
+  const showCount = rows.length > 1 || hasData;
   const canAdd = rows.length < MAX_NAMED;
 
   const update = (index: number, patch: Partial<Row>) => {
@@ -91,12 +92,12 @@ export default function LoadView({
       ) : null}
 
       {errors?.form ? (
-        <p className='mb-5 rounded-[10px] bg-destructive/10 px-3.5 py-3 text-sm text-destructive' role='alert'>
+        <p className='mb-5 rounded-[10px] bg-destructive/10 px-3.5 py-3 text-sm text-[#FCA5A5]' role='alert'>
           {te(formErrorKey(errors.form))}
         </p>
       ) : null}
       {errors?.summary && !errors.form ? (
-        <p className='mb-5 rounded-[10px] bg-destructive/10 px-3.5 py-3 text-sm text-destructive' role='alert'>
+        <p className='mb-5 rounded-[10px] bg-destructive/10 px-3.5 py-3 text-sm text-[#FCA5A5]' role='alert'>
           {t('summary')}
         </p>
       ) : null}
@@ -105,7 +106,7 @@ export default function LoadView({
         <div className='mb-3.5 flex items-baseline justify-between'>
           <h2 className='m-0 text-[17px] font-semibold tracking-[-0.01em]'>{t('whoPaid')}</h2>
           <span className='text-[13px] text-muted-foreground'>
-            {filled > 0 ? t('peopleCount', { count: filled }) : ''}
+            {showCount ? t('peopleCount', { count: rows.length }) : ''}
           </span>
         </div>
         <div className='mb-2 grid grid-cols-[minmax(0,1fr)_140px_44px] gap-2 pb-2 text-[13px] text-muted-foreground'>

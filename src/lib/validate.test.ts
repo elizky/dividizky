@@ -24,7 +24,7 @@ describe('validateForm', () => {
     if (!r.ok) expect(r.errors.anon).toBe('integer');
   });
 
-  it('ignores extra blank rows', () => {
+  it('rejects a blank row that was added in the middle', () => {
     const r = validateForm(
       [
         { name: 'Ana', paid: '10' },
@@ -34,8 +34,11 @@ describe('validateForm', () => {
       '0',
       'es'
     );
-    expect(r.ok).toBe(true);
-    if (r.ok) expect(r.people).toHaveLength(2);
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.errors.rows[1].name).toBe('empty');
+      expect(r.errors.rows[1].paid).toBe('empty');
+    }
   });
 
   it('requires at least 2 participants', () => {

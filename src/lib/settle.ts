@@ -143,6 +143,21 @@ export function remainderNote(settlement: Settlement, locale: Locale): string | 
   return `${fmt(settlement.total)} ÷ ${settlement.n} no da exacto: ${who}.`;
 }
 
+export function anonGroupingNote(settlement: Settlement, locale: Locale): string | null {
+  if (settlement.r !== 0) return null;
+  const anons = settlement.parts.filter((p) => p.anon);
+  if (anons.length === 0) return null;
+  const amount = formatCents(anons[0].share, locale);
+  if (locale === 'en') {
+    return anons.length === 1
+      ? `1 unnamed person pays ${amount}`
+      : `${anons.length} unnamed people pay ${amount} each.`;
+  }
+  return anons.length === 1
+    ? `1 persona sin nombre pone ${amount}`
+    : `${anons.length} personas sin nombre ponen ${amount} cada una.`;
+}
+
 export function settlementInvariants(s: Settlement): {
   sharesSumToTotal: boolean;
   debtsCovered: boolean;

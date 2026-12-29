@@ -32,7 +32,7 @@ export default function Header() {
   };
 
   return (
-    <header className='flex items-center justify-between border-b border-border px-5 py-[18px] lg:px-10'>
+    <header className='flex items-center justify-between border-b border-border px-5 py-[18px] lg:px-[max(40px,calc((100%-1080px)/2))] lg:py-[22px]'>
       <div className='flex items-center gap-2.5 text-[17px] font-semibold tracking-[-0.01em]'>
         <BrandMark />
         <span>{t('brand')}</span>

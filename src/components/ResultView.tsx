@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { ArrowRight, Check, Copy, Pencil } from 'lucide-react';
 import { formatCents, splitCurrency } from '@/lib/parse';
-import { displayName, remainderNote, type Settlement } from '@/lib/settle';
+import { anonGroupingNote, displayName, remainderNote, type Settlement } from '@/lib/settle';
 import { buildShareText, settledCopy } from '@/lib/share';
 import { cn } from '@/lib/utils';
 import type { Locale } from '@/lib/locale';
@@ -28,6 +28,7 @@ export default function ResultView({ settlement, onEdit, onStartOver }: Props) {
   const shareText = buildShareText(settlement, locale);
   const wa = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
   const rem = remainderNote(settlement, locale);
+  const grouping = anonGroupingNote(settlement, locale);
 
   const copy = async () => {
     setCopyError(false);
@@ -92,6 +93,9 @@ export default function ResultView({ settlement, onEdit, onStartOver }: Props) {
           </ul>
         )}
         {rem ? <p className='mt-3 text-[13px] leading-snug text-muted-foreground'>{rem}</p> : null}
+        {!rem && grouping ? (
+          <p className='mt-3 text-[13px] leading-snug text-muted-foreground'>{grouping}</p>
+        ) : null}
       </section>
 
       <section className='mb-9'>
