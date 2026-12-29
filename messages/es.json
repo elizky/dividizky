@@ -6,10 +6,10 @@
   },
   "Seo": {
     "howTitle": "Cómo funciona",
-    "howBody": "Dividizky reparte una cuenta entre las personas que participaron. No hay cuentas ni base de datos: el cálculo corre en tu navegador.",
+    "howBody": "Dividizky reparte un gasto entre las personas que participaron. No necesitás registrarte: el cálculo se hace en tu navegador. Los nombres y montos quedan solo en este navegador.",
     "how1": "Anotá quién pagó y cuánto, en pesos.",
-    "how2": "Si alguien no pagó, sumalo sin nombre o con 0.",
-    "how3": "Calculá: te dice quién le transfiere a quién, para copiar o mandar por WhatsApp."
+    "how2": "Si alguien no pagó, anotalo con 0 o sumalo en Personas sin nombre que no pagaron.",
+    "how3": "Calculá y compartí el resultado copiándolo o enviándolo por WhatsApp."
   },
   "NotFound": {
     "title": "Esta página no existe",
@@ -71,7 +71,7 @@
   },
   "Errors": {
     "nameEmpty": "Escribí un nombre.",
-    "nameTooLong": "Usá hasta 40 caracteres. Cada emoji cuenta como uno.",
+    "nameTooLong": "Usá hasta 40 caracteres.",
     "nameInvalid": "El nombre tiene caracteres que no se pueden usar.",
     "amountEmpty": "Ingresá cuánto pagó. Si no pagó, poné 0.",
     "amountNegative": "El monto no puede ser negativo.",

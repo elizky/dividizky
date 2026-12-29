@@ -30,6 +30,7 @@ export default function ResultView({ settlement, onEdit, onStartOver }: Props) {
   const wa = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
   const rem = remainderNote(settlement, locale);
   const grouping = anonGroupingNote(settlement, locale);
+  const heroLong = hero.integer.replace(/\D/g, '').length >= 8;
 
   useEffect(() => {
     return () => {
@@ -54,7 +55,12 @@ export default function ResultView({ settlement, onEdit, onStartOver }: Props) {
     <main className='mx-auto w-full max-w-[480px] flex-1 px-5 pb-12 pt-10 lg:max-w-[520px] lg:pt-[72px]'>
       <div className='mb-7 border-b border-border pb-7'>
         <h1 className='mb-1.5 text-[15px] font-normal text-muted-foreground'>{t('each')}</h1>
-        <p className='m-0 font-mono text-[46px] leading-none font-medium tracking-[-0.03em] lg:text-[56px]'>
+        <p
+          className={cn(
+            'm-0 font-mono leading-none font-medium tracking-[-0.03em]',
+            heroLong ? 'text-[32px] lg:text-[40px]' : 'text-[46px] lg:text-[56px]'
+          )}
+        >
           <span className='mr-1.5 align-[6px] text-[30px] font-normal tracking-normal text-muted-foreground'>
             {hero.currency}
           </span>
@@ -100,9 +106,13 @@ export default function ResultView({ settlement, onEdit, onStartOver }: Props) {
             })}
           </ul>
         )}
-        {rem ? <p className='mt-3 text-[13px] leading-snug text-muted-foreground'>{rem}</p> : null}
+        {rem ? (
+          <p className='mt-3 text-[13px] leading-snug text-muted-foreground [overflow-wrap:anywhere]'>{rem}</p>
+        ) : null}
         {!rem && grouping ? (
-          <p className='mt-3 text-[13px] leading-snug text-muted-foreground'>{grouping}</p>
+          <p className='mt-3 text-[13px] leading-snug text-muted-foreground [overflow-wrap:anywhere]'>
+            {grouping}
+          </p>
         ) : null}
       </section>
 
@@ -137,7 +147,7 @@ export default function ResultView({ settlement, onEdit, onStartOver }: Props) {
           href={wa}
           target='_blank'
           rel='noopener'
-          className='press hover-primary inline-flex h-[52px] items-center justify-center gap-2.5 rounded-[10px] bg-primary text-base font-semibold text-primary-foreground focus-visible:border-[#4A4A4A] focus-visible:shadow-[0_0_0_3px_rgba(237,237,237,0.08)]'
+          className='press hover-primary inline-flex h-[52px] items-center justify-center gap-2.5 rounded-[10px] bg-primary text-base font-semibold text-primary-foreground'
         >
           <WhatsAppIcon />
           {t('whatsapp')}
@@ -146,7 +156,7 @@ export default function ResultView({ settlement, onEdit, onStartOver }: Props) {
           <button
             type='button'
             onClick={onEdit}
-            className='press hover-secondary inline-flex h-[52px] items-center justify-center gap-2 rounded-[10px] border border-border bg-secondary text-[15px] font-medium focus-visible:border-[#4A4A4A] focus-visible:shadow-[0_0_0_3px_rgba(237,237,237,0.08)]'
+            className='press hover-secondary inline-flex h-[52px] items-center justify-center gap-2 rounded-[10px] border border-border bg-secondary text-[15px] font-medium'
           >
             <Pencil className='size-4' />
             {t('edit')}
@@ -155,11 +165,12 @@ export default function ResultView({ settlement, onEdit, onStartOver }: Props) {
             type='button'
             onClick={copy}
             className={cn(
-              'press relative inline-flex h-[52px] items-center justify-center rounded-[10px] border border-border bg-secondary text-[15px] font-medium focus-visible:border-[#4A4A4A] focus-visible:shadow-[0_0_0_3px_rgba(237,237,237,0.08)]',
+              'press relative inline-flex h-[52px] items-center justify-center rounded-[10px] border border-border bg-secondary text-[15px] font-medium',
               copied ? 'border-transparent bg-primary/[0.12] text-primary' : 'hover-secondary'
             )}
           >
             <span
+              aria-hidden={copied}
               className={cn(
                 'inline-flex items-center gap-2 transition-opacity duration-150 motion-reduce:transition-none',
                 copied ? 'opacity-0' : 'opacity-100'
@@ -183,12 +194,12 @@ export default function ResultView({ settlement, onEdit, onStartOver }: Props) {
         <button
           type='button'
           onClick={(e) => onStartOver(e.currentTarget)}
-          className='press hover-ghost inline-flex h-11 items-center justify-center rounded-[10px] text-base font-medium text-muted-foreground focus-visible:border-[#4A4A4A] focus-visible:shadow-[0_0_0_3px_rgba(237,237,237,0.08)]'
+          className='press hover-ghost inline-flex h-11 items-center justify-center rounded-[10px] text-base font-medium text-muted-foreground'
         >
           {t('startOver')}
         </button>
         {copied ? (
-          <p className='mt-3 flex items-center gap-2 text-sm text-primary' role='status'>
+          <p className='mt-0.5 flex items-center gap-2 text-sm text-primary' role='status'>
             <Check className='size-[18px]' />
             {t('copiedStatus')}
           </p>

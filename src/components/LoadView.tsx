@@ -4,23 +4,29 @@ import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Plus, Trash2 } from 'lucide-react';
 import { parseAmount, parseCount, formatAmountInput } from '@/lib/parse';
-import { MAX_NAMED, type FormErrors, type Row } from '@/lib/validate';
+import {
+  MAX_NAMED,
+  newRowId,
+  removeRowById,
+  type FormErrors,
+  type Row,
+} from '@/lib/validate';
 import { amountErrorKey, countErrorKey, formErrorKey, nameErrorKey } from '@/lib/errors';
 import { cn } from '@/lib/utils';
 import type { Locale } from '@/lib/locale';
 import type { FieldTarget } from './Home';
 
-const ROW_GRID = 'grid-cols-[minmax(0,1fr)_minmax(11.5rem,12.5rem)_44px]';
+const ROW_GRID = 'grid-cols-[minmax(0,1fr)_164px_44px] sm:grid-cols-[minmax(0,1fr)_176px_44px]';
 
 const fieldClass =
-  'h-12 w-full rounded-[10px] border border-border bg-secondary outline-none focus-visible:border-[#4A4A4A] focus-visible:shadow-[0_0_0_3px_rgba(237,237,237,0.08)]';
+  'h-12 w-full rounded-[10px] border border-border bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EDEDED]';
 
 type Props = {
   rows: Row[];
   anon: string;
   showDraft: boolean;
   errors: FormErrors | null;
-  onRows: (rows: Row[]) => void;
+  onRows: (update: Row[] | ((current: Row[]) => Row[])) => void;
   onAnon: (anon: string) => void;
   onRevalidate: (rows: Row[], anon: string, target: FieldTarget) => void;
   onCalculate: () => void;
@@ -40,40 +46,37 @@ export default function LoadView({
 }: Props) {
   const t = useTranslations('Load');
   const te = useTranslations('Errors');
+  const th = useTranslations('Seo');
   const locale = useLocale() as Locale;
   const filled = rows.filter((r) => r.name.trim() || r.paid.trim()).length;
   const hasData = filled > 0 || (anon.trim() !== '' && anon.trim() !== '0');
   const showCount = rows.length > 1 || hasData;
   const canAdd = rows.length < MAX_NAMED;
-  const [leaving, setLeaving] = useState<number | null>(null);
+  const [leaving, setLeaving] = useState<string | null>(null);
 
-  const update = (index: number, patch: Partial<Row>) => {
-    onRows(rows.map((row, i) => (i === index ? { ...row, ...patch } : row)));
+  const update = (id: string, patch: Partial<Row>) => {
+    onRows((current) => current.map((row) => (row.id === id ? { ...row, ...patch } : row)));
   };
 
   const addRow = () => {
     if (!canAdd) return;
-    onRows([...rows, { name: '', paid: '' }]);
+    onRows((current) => [...current, { id: newRowId(), name: '', paid: '' }]);
     requestAnimationFrame(() => {
       const inputs = document.querySelectorAll<HTMLInputElement>('input[data-name-input]');
       inputs[inputs.length - 1]?.focus();
     });
   };
 
-  const removeRow = (index: number) => {
-    if (rows.length === 1) {
-      onRows([{ name: '', paid: '' }]);
-      return;
-    }
+  const removeRow = (id: string) => {
     const reduce =
       typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) {
-      onRows(rows.filter((_, i) => i !== index));
+      onRows((current) => removeRowById(current, id));
       return;
     }
-    setLeaving(index);
+    setLeaving(id);
     window.setTimeout(() => {
-      onRows(rows.filter((_, i) => i !== index));
+      onRows((current) => removeRowById(current, id));
       setLeaving(null);
     }, 120);
   };
@@ -121,10 +124,10 @@ export default function LoadView({
         <div className='mb-3.5 flex items-baseline justify-between'>
           <h2 className='m-0 text-[17px] font-semibold tracking-[-0.01em]'>{t('whoPaid')}</h2>
           <span className='text-[13px] text-muted-foreground'>
-            {showCount ? t('peopleCount', { count: rows.length }) : ''}
+            {showCount ? t('peopleCount', { count: filled }) : ''}
           </span>
         </div>
-        <div className={cn('mb-2 grid gap-2 pb-2 text-[13px] text-muted-foreground', ROW_GRID)}>
+        <div className={cn('mb-2 grid gap-2 text-[13px] text-muted-foreground', ROW_GRID)}>
           <span>{t('name')}</span>
           <span className='pr-3 text-right'>{t('paid')}</span>
           <span />
@@ -138,8 +141,8 @@ export default function LoadView({
             const rowN = index + 1;
             return (
               <div
-                key={index}
-                className={cn('grid items-start gap-2', ROW_GRID, leaving === index && 'row-leave')}
+                key={row.id}
+                className={cn('grid items-start gap-2', ROW_GRID, leaving === row.id && 'row-leave')}
               >
                 <div className='flex min-w-0 flex-col gap-1.5'>
                   <input
@@ -151,7 +154,7 @@ export default function LoadView({
                     value={row.name}
                     aria-invalid={!!nameErr}
                     className={cn('px-3.5 text-base', fieldClass, nameErr && 'border-destructive bg-destructive/10')}
-                    onChange={(e) => update(index, { name: e.target.value.replace(/[\r\n\t]/g, ' ') })}
+                    onChange={(e) => update(row.id, { name: e.target.value.replace(/[\r\n\t]/g, ' ') })}
                     onBlur={() => onRevalidate(rows, anon, { row: index, key: 'name' })}
                   />
                   {nameErr ? (
@@ -171,18 +174,18 @@ export default function LoadView({
                     value={row.paid}
                     aria-invalid={!!paidErr}
                     className={cn(
-                      'px-3 text-right font-mono text-base tracking-normal',
+                      'px-2.5 text-right font-mono text-base tracking-normal',
                       fieldClass,
                       paidErr && 'border-destructive bg-destructive/10'
                     )}
-                    onChange={(e) => update(index, { paid: e.target.value })}
+                    onChange={(e) => update(row.id, { paid: e.target.value })}
                     onBlur={() => {
                       const parsed = parseAmount(row.paid, locale);
                       const nextPaid =
                         parsed.ok && row.paid.trim() !== ''
                           ? formatAmountInput(parsed.cents, locale)
                           : row.paid;
-                      const next = rows.map((r, i) => (i === index ? { ...r, paid: nextPaid } : r));
+                      const next = rows.map((r) => (r.id === row.id ? { ...r, paid: nextPaid } : r));
                       onRevalidate(next, anon, { row: index, key: 'paid' });
                     }}
                   />
@@ -194,9 +197,9 @@ export default function LoadView({
                 </div>
                 <button
                   type='button'
-                  className='press hover-surface inline-flex h-12 w-11 items-center justify-center rounded-[10px] text-muted-foreground focus-visible:border-[#4A4A4A] focus-visible:shadow-[0_0_0_3px_rgba(237,237,237,0.08)]'
+                  className='press hover-surface inline-flex h-12 w-11 items-center justify-center rounded-[10px] text-muted-foreground'
                   aria-label={t('removeRow', { row: rowN, name: row.name.trim() || t('namePlaceholder') })}
-                  onClick={() => removeRow(index)}
+                  onClick={() => removeRow(row.id)}
                 >
                   <Trash2 className='size-[18px]' />
                 </button>
@@ -208,7 +211,7 @@ export default function LoadView({
           type='button'
           onClick={addRow}
           disabled={!canAdd}
-          className='press-add hover-surface mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-[10px] border border-dashed border-[#3A3A3A] text-[15px] font-medium focus-visible:border-[#4A4A4A] focus-visible:shadow-[0_0_0_3px_rgba(237,237,237,0.08)] disabled:opacity-50'
+          className='press-add hover-surface mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-[10px] border border-dashed border-[#3A3A3A] text-[15px] font-medium disabled:opacity-50'
         >
           <Plus className='size-4' />
           {t('add')}
@@ -235,7 +238,7 @@ export default function LoadView({
               aria-label={t('minus')}
               disabled={anonN <= 0}
               onClick={() => bumpAnon(-1)}
-              className='press-step h-[46px] min-h-11 w-11 min-w-11 rounded-[10px] text-xl focus-visible:border-[#4A4A4A] disabled:text-[#555]'
+              className='press-step h-[46px] min-h-11 w-11 min-w-11 rounded-[10px] text-xl disabled:text-[#555]'
             >
               −
             </button>
@@ -251,14 +254,14 @@ export default function LoadView({
                 const next = parsed.ok ? String(parsed.n) : anon;
                 onRevalidate(rows, next, { key: 'anon' });
               }}
-              className='h-[46px] w-[52px] border-0 bg-transparent p-0 text-center font-mono text-base outline-none'
+              className='h-[46px] w-[52px] border-0 bg-transparent p-0 text-center font-mono text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EDEDED]'
             />
             <button
               type='button'
               aria-label={t('plus')}
               disabled={anonN >= 50}
               onClick={() => bumpAnon(1)}
-              className='press-step h-[46px] min-h-11 w-11 min-w-11 rounded-[10px] text-xl focus-visible:border-[#4A4A4A] disabled:text-[#555]'
+              className='press-step h-[46px] min-h-11 w-11 min-w-11 rounded-[10px] text-xl disabled:text-[#555]'
             >
               +
             </button>
@@ -275,7 +278,7 @@ export default function LoadView({
         <button
           type='button'
           onClick={onCalculate}
-          className='press hover-primary inline-flex h-[52px] items-center justify-center rounded-[10px] bg-primary text-base font-semibold text-primary-foreground focus-visible:border-[#4A4A4A] focus-visible:shadow-[0_0_0_3px_rgba(237,237,237,0.08)]'
+          className='press hover-primary inline-flex h-[52px] items-center justify-center rounded-[10px] bg-primary text-base font-semibold text-primary-foreground'
         >
           {t('calculate')}
         </button>
@@ -283,12 +286,22 @@ export default function LoadView({
           <button
             type='button'
             onClick={(e) => onStartOver(e.currentTarget)}
-            className='press hover-ghost inline-flex h-11 items-center justify-center rounded-[10px] text-base font-medium text-muted-foreground focus-visible:border-[#4A4A4A] focus-visible:shadow-[0_0_0_3px_rgba(237,237,237,0.08)]'
+            className='press hover-ghost inline-flex h-11 items-center justify-center rounded-[10px] text-base font-medium text-muted-foreground'
           >
             {t('startOver')}
           </button>
         ) : null}
       </div>
+
+      <section className='mt-10 border-t border-[#2E2E2E] pt-8'>
+        <h2 className='mb-2.5 text-[17px] font-semibold tracking-[-0.01em]'>{th('howTitle')}</h2>
+        <p className='m-0 mb-3 text-[15px] leading-[1.5] text-[#9B9B9B]'>{th('howBody')}</p>
+        <ol className='m-0 list-decimal space-y-1.5 pl-5 text-[15px] leading-[1.5] text-[#9B9B9B]'>
+          <li>{th('how1')}</li>
+          <li>{th('how2')}</li>
+          <li>{th('how3')}</li>
+        </ol>
+      </section>
     </main>
   );
 }

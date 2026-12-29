@@ -63,17 +63,16 @@
   }
 
   input {
-    outline: none;
     transition:
       border-color 150ms ease,
-      box-shadow 150ms ease,
       background-color 150ms ease;
   }
 
   input:focus-visible,
-  button:focus-visible {
-    border-color: #4a4a4a;
-    box-shadow: 0 0 0 3px rgba(237, 237, 237, 0.08);
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #ededed;
+    outline-offset: 2px;
   }
 
   .row-leave {

@@ -6,10 +6,10 @@
   },
   "Seo": {
     "howTitle": "How it works",
-    "howBody": "Dividizky splits a bill among the people who took part. No accounts, no database: the math runs in your browser.",
+    "howBody": "Dividizky splits an expense among the people who took part. You don't need to sign up: the math runs in your browser. Names and amounts stay on this browser only.",
     "how1": "Enter who paid and how much, in pesos.",
-    "how2": "If someone paid nothing, add them unnamed or with 0.",
-    "how3": "Calculate: you get who transfers to whom, ready to copy or send on WhatsApp."
+    "how2": "If someone didn't pay, enter 0 or add them under Unnamed people who did not pay.",
+    "how3": "Calculate, then copy the result or send it on WhatsApp."
   },
   "NotFound": {
     "title": "This page doesn’t exist",
@@ -71,7 +71,7 @@
   },
   "Errors": {
     "nameEmpty": "Enter a name.",
-    "nameTooLong": "Use up to 40 characters. Each emoji counts as one.",
+    "nameTooLong": "Use up to 40 characters.",
     "nameInvalid": "The name contains characters that can't be used.",
     "amountEmpty": "Enter how much they paid, or 0.",
     "amountNegative": "The amount can't be negative.",

@@ -1,7 +1,23 @@
 import { parseAmount, parseCount, parseName, type Locale, type ParseError } from './parse';
 import type { PersonInput } from './settle';
 
-export type Row = { name: string; paid: string };
+export type Row = { id: string; name: string; paid: string };
+
+export function newRowId(): string {
+  return crypto.randomUUID();
+}
+
+export function applyRows(
+  current: Row[],
+  update: Row[] | ((current: Row[]) => Row[])
+): Row[] {
+  return typeof update === 'function' ? update(current) : update;
+}
+
+export function removeRowById(current: Row[], id: string): Row[] {
+  if (current.length <= 1) return [{ id: newRowId(), name: '', paid: '' }];
+  return current.filter((row) => row.id !== id);
+}
 
 export type FieldError = { field: string; error: ParseError };
 

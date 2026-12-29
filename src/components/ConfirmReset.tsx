@@ -28,7 +28,12 @@ export default function ConfirmReset({ open, onOpenChange, onConfirm, returnFocu
       <AlertDialogContent
         onCloseAutoFocus={(event) => {
           event.preventDefault();
-          returnFocusRef.current?.focus();
+          const opener = returnFocusRef.current;
+          if (opener?.isConnected) {
+            opener.focus();
+            return;
+          }
+          document.getElementById('name-0')?.focus();
         }}
       >
         <AlertDialogHeader>

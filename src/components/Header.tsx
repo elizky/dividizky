@@ -32,7 +32,7 @@ export default function Header() {
   };
 
   return (
-    <header className='flex items-center justify-between border-b border-border px-5 py-[18px] lg:px-[max(40px,calc((100%-1080px)/2))] lg:py-[22px]'>
+    <header className='flex items-center justify-between border-b border-border px-5 py-3 lg:px-[max(40px,calc((100%-1080px)/2))] lg:py-4'>
       <div className='flex items-center gap-2.5 text-[17px] font-semibold tracking-[-0.01em]'>
         <BrandMark />
         <span>{t('brand')}</span>
@@ -45,7 +45,7 @@ export default function Header() {
             aria-current={locale === code}
             onClick={() => setLocale(code)}
             className={cn(
-              'press min-h-11 min-w-11 rounded-[7px] px-[11px] py-2.5 font-mono text-xs leading-none uppercase focus-visible:border-[#4A4A4A] focus-visible:shadow-[0_0_0_3px_rgba(237,237,237,0.08)]',
+              'press min-h-11 min-w-11 rounded-[7px] px-[11px] py-2.5 font-mono text-xs leading-none uppercase',
               locale === code ? 'bg-accent text-foreground' : 'text-muted-foreground'
             )}
           >

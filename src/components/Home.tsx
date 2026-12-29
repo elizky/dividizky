@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { setNonce } from 'get-nonce';
 import { useLocale } from 'next-intl';
 import Header from './Header';
 import LoadView from './LoadView';
@@ -142,6 +143,8 @@ export default function HomeComponent() {
   };
 
   const openReset = (btn: HTMLButtonElement | null) => {
+    const nonce = document.querySelector<HTMLScriptElement>('script[nonce]')?.nonce;
+    if (nonce) setNonce(nonce);
     startOverRef.current = btn;
     setConfirmOpen(true);
   };
