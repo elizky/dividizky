@@ -116,6 +116,26 @@ export function formatCents(cents: number, locale: Locale): string {
     .replace(/[\u00A0\u202F]/g, ' ');
 }
 
+export function splitCurrency(
+  cents: number,
+  locale: Locale
+): { currency: string; integer: string; decimal: string } {
+  const parts = new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'es-AR', {
+    style: 'currency',
+    currency: 'ARS',
+    currencyDisplay: 'narrowSymbol',
+  }).formatToParts(cents / 100);
+  const currency = parts.find((p) => p.type === 'currency')?.value ?? '$';
+  const integer = parts
+    .filter((p) => p.type === 'integer' || p.type === 'group')
+    .map((p) => p.value)
+    .join('');
+  const decimal =
+    (parts.find((p) => p.type === 'decimal')?.value ?? '') +
+    (parts.find((p) => p.type === 'fraction')?.value ?? '');
+  return { currency, integer, decimal };
+}
+
 export function formatAmountInput(cents: number, locale: Locale): string {
   return new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'es-AR', {
     minimumFractionDigits: 2,

@@ -1,50 +1,115 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocale } from 'next-intl';
-import FormComponent from './Form';
-import Results from './Result';
-import { validateForm, type Row } from '@/lib/validate';
+import Header from './Header';
+import LoadView from './LoadView';
+import ResultView from './ResultView';
+import ConfirmReset from './ConfirmReset';
+import Footer from './Footer';
+import { clearDraft, draftHasData, emptyRows, loadDraft, saveDraft, type DraftView } from '@/lib/draft';
+import { validateForm, type FormErrors, type Row } from '@/lib/validate';
 import { settle, type Settlement } from '@/lib/settle';
 import type { Locale } from '@/lib/locale';
 
-const emptyRows: Row[] = [{ name: '', paid: '' }];
-
 export default function HomeComponent() {
   const locale = useLocale() as Locale;
-  const [rows, setRows] = useState<Row[]>(emptyRows);
+  const [rows, setRows] = useState<Row[]>(emptyRows());
   const [anon, setAnon] = useState('0');
+  const [view, setView] = useState<DraftView>('carga');
   const [settlement, setSettlement] = useState<Settlement | null>(null);
+  const [errors, setErrors] = useState<FormErrors | null>(null);
+  const [showDraft, setShowDraft] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [ready, setReady] = useState(false);
 
-  const calculate = useCallback(
-    (nextRows: Row[], nextAnon: string) => {
-      const parsed = validateForm(nextRows, nextAnon, locale);
-      if (!parsed.ok) return parsed;
-      setRows(nextRows);
-      setAnon(nextAnon);
-      setSettlement(settle(parsed.people, parsed.anon));
-      return parsed;
-    },
-    [locale]
-  );
-
-  const clear = useCallback(() => {
-    setRows(emptyRows);
-    setAnon('0');
-    setSettlement(null);
+  useEffect(() => {
+    const draft = loadDraft();
+    if (draft && draftHasData(draft)) {
+      // Client-only restore from localStorage; the server render has no draft.
+      /* eslint-disable react-hooks/set-state-in-effect */
+      setRows(draft.rows);
+      setAnon(draft.anon);
+      setShowDraft(true);
+      if (draft.view === 'resultado') {
+        const parsed = validateForm(draft.rows, draft.anon, locale);
+        if (parsed.ok) {
+          setSettlement(settle(parsed.people, parsed.anon));
+          setView('resultado');
+        }
+      }
+      /* eslint-enable react-hooks/set-state-in-effect */
+    }
+    setReady(true);
+    // Restore once per visit; locale only formats the restored data.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    if (!ready) return;
+    saveDraft({ rows, anon, view });
+  }, [rows, anon, view, ready]);
+
+  const calculate = () => {
+    const parsed = validateForm(rows, anon, locale);
+    if (!parsed.ok) {
+      setErrors(parsed.errors);
+      return;
+    }
+    setErrors(null);
+    setSettlement(settle(parsed.people, parsed.anon));
+    setView('resultado');
+    window.scrollTo(0, 0);
+  };
+
+  const edit = () => {
+    setView('carga');
+    window.scrollTo(0, 0);
+  };
+
+  const reset = () => {
+    clearDraft();
+    setRows(emptyRows());
+    setAnon('0');
+    setSettlement(null);
+    setErrors(null);
+    setShowDraft(false);
+    setView('carga');
+    setConfirmOpen(false);
+  };
+
+  const revalidate = (nextRows: Row[], nextAnon: string) => {
+    if (!errors) {
+      setRows(nextRows);
+      setAnon(nextAnon);
+      return;
+    }
+    const parsed = validateForm(nextRows, nextAnon, locale);
+    setRows(nextRows);
+    setAnon(nextAnon);
+    setErrors(parsed.ok ? null : parsed.errors);
+  };
+
   return (
-    <main className='flex min-h-[calc(100vh-32px)] flex-col items-center justify-center sm:p-24 py-8'>
-      {settlement ? (
-        <Results
-          settlement={settlement}
-          onEdit={() => setSettlement(null)}
-          onClear={clear}
-        />
+    <div className='flex min-h-dvh flex-col'>
+      <Header />
+      {view === 'resultado' && settlement ? (
+        <ResultView settlement={settlement} onEdit={edit} onStartOver={() => setConfirmOpen(true)} />
       ) : (
-        <FormComponent rows={rows} setRows={setRows} anon={anon} setAnon={setAnon} calculate={calculate} />
+        <LoadView
+          rows={rows}
+          anon={anon}
+          showDraft={showDraft}
+          errors={errors}
+          onRows={setRows}
+          onAnon={setAnon}
+          onRevalidate={revalidate}
+          onCalculate={calculate}
+          onStartOver={() => setConfirmOpen(true)}
+        />
       )}
-    </main>
+      <Footer />
+      <ConfirmReset open={confirmOpen} onOpenChange={setConfirmOpen} onConfirm={reset} />
+    </div>
   );
 }

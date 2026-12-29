@@ -3,7 +3,6 @@ import { Jura } from 'next/font/google';
 import './globals.css';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
-import Footer from '@/components/Footer';
 import Script from 'next/script';
 
 const jura = Jura({ subsets: ['latin'] });
@@ -62,10 +61,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         data-website-id='b555fbdb-ec1e-4630-805d-7ea68d4266e9'
       />
       <body className={jura.className}>
-        <NextIntlClientProvider messages={messages}>
-          {children}
-          <Footer />
-        </NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
       </body>
     </html>
   );

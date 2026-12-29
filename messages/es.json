@@ -1,41 +1,73 @@
 {
-  "ResultsComponent": {
-    "dividizky": "Dividizky",
-    "totalExpense": "Gasto total",
-    "totalParticipants": "Participantes",
-    "totalPerParticipant": "Cada persona pone",
-    "balances": "Saldos",
-    "paymentDetails": "le paga a",
-    "anonymousPayment": "Quienes no pagaron deben pagar a",
-    "clearButton": "Limpiar",
-    "shareButton": "Compartir",
-    "generateWhatsAppMessage": {
-      "dividizky": "*Dividizky*",
-      "totalExpense": "Total:",
-      "totalParticipants": "Personas:",
-      "totalPerParticipant": "Cada persona pone:",
-      "balances": "*Saldos*",
-      "paymentDetails": "*Quién le paga a quién*",
-      "paymentDetails2": "le paga a",
-      "anonymousPayment": "Alguien le paga a"
-    }
+  "meta": {
+    "title": "Dividizky",
+    "description": "Dividí gastos entre un grupo. Cargá quién pagó y cuánto; te decimos quién le paga a quién."
   },
-  "FormComponent": {
-    "dividizkyTitle": "Dividizky",
-    "cardDescription": "Calculá los gastos compartidos fácilmente.",
-    "namePlaceholder": "Nombre",
-    "expensePlaceholder": "Gasto",
-    "addPersonButton": "Agregar persona",
-    "personNotPayLabel": "Número de participantes que no pagaron:",
-    "errors": {
-      "fillFields": "Por favor, completa todos los campos antes de agregar una persona",
-      "minimumPeople": "Por favor, asegurate de que haya al menos una persona que pague y un total de al menos dos participantes."
-    },
-    "clearButton": "Limpiar",
-    "calculateButton": "Calcular"
+  "Header": {
+    "brand": "Dividizky",
+    "language": "Idioma / Language"
   },
-  "Welcome": {
-    "createdBy": "Creado por ",
+  "Footer": {
+    "createdBy": "Creado por",
     "izky": "Izky"
+  },
+  "Load": {
+    "title": "Dividí los gastos",
+    "lead": "Cargá quién pagó y cuánto. Te decimos quién le paga a quién.",
+    "draft": "Retomamos lo que habías cargado.",
+    "whoPaid": "Quién pagó",
+    "peopleCount": "{count, plural, one {# persona} other {# personas}}",
+    "name": "Nombre",
+    "paid": "Pagó",
+    "namePlaceholder": "Nombre",
+    "paidPlaceholder": "0,00",
+    "remove": "Quitar a {name}",
+    "add": "Agregar persona",
+    "anonTitle": "Personas sin nombre que no pagaron",
+    "anonHelp": "Cuentan en la división, pero no pagaron nada.",
+    "anonField": "Personas sin nombre que no pagaron",
+    "minus": "−",
+    "plus": "+",
+    "calculate": "Calcular",
+    "startOver": "Empezar de nuevo",
+    "summary": "Revisá los campos marcados.",
+    "confirmTitle": "¿Empezar de nuevo?",
+    "confirmBody": "Se borra lo que cargaste.",
+    "confirmCancel": "Cancelar",
+    "confirmAction": "Empezar de nuevo"
+  },
+  "Result": {
+    "each": "Cada persona pone",
+    "total": "Total",
+    "people": "Personas",
+    "whoPays": "Quién le paga a quién",
+    "balances": "Saldos",
+    "paid": "pagó {amount}",
+    "whatsapp": "Compartir por WhatsApp",
+    "edit": "Editar",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copiedStatus": "Resumen copiado",
+    "copyError": "No se pudo copiar. Probá compartir por WhatsApp.",
+    "startOver": "Empezar de nuevo",
+    "settled": "Están a mano: nadie le debe a nadie.",
+    "anonNoteSame": "{count, plural, one {# persona sin nombre pone {amount}} other {# personas sin nombre ponen {amount} cada una.}}"
+  },
+  "Errors": {
+    "nameEmpty": "Escribí un nombre.",
+    "nameTooLong": "Usá hasta 40 caracteres.",
+    "nameInvalid": "El nombre tiene caracteres que no se pueden usar.",
+    "amountEmpty": "Ingresá cuánto pagó. Si no pagó, poné 0.",
+    "amountNegative": "El monto no puede ser negativo.",
+    "amountDecimals": "Usá hasta 2 decimales.",
+    "amountInvalid": "Usá solo números, por ejemplo 10.000,50.",
+    "amountSeparators": "Revisá el monto, por ejemplo 10.000,50.",
+    "amountTooBig": "El monto máximo es 999.999.999,99.",
+    "countInteger": "Ingresá un número entero.",
+    "countNegative": "No puede ser negativo.",
+    "countTooBig": "Como máximo 50.",
+    "minPeople": "Agregá al menos 2 participantes para dividir.",
+    "zeroTotal": "Nadie pagó nada todavía.",
+    "tooManyNamed": "Podés cargar hasta 50 personas."
   }
 }
