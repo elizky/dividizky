@@ -1,28 +1,23 @@
 {
   "ResultsComponent": {
-    "orderizky": "Orderizky",
-    "date": "Date",
-    "orderDetails": "Order Details",
-    "totalExpense": "Total Expense",
-    "totalParticipants": "Total Participants",
-    "totalPerParticipant": "Total per Participant",
-    "balances": "Balances",
     "dividizky": "Dividizky",
-    "paymentDetails": "pays to",
-    "anonymousPayment": "Those who did not pay should pay to",
+    "totalExpense": "Total expense",
+    "totalParticipants": "People",
+    "totalPerParticipant": "Each person pays",
+    "balances": "Balances",
+    "paymentDetails": "pays",
+    "anonymousPayment": "Those who did not pay should pay",
     "clearButton": "Clear",
     "shareButton": "Share",
     "generateWhatsAppMessage": {
-      "orderizky": "📋 *Orderizky*",
-      "date": "📅 *Date:*",
-      "orderDetails": "📋 *Order Details*",
-      "totalExpense": "💰 *Total Expense:*",
-      "totalParticipants": "👥 *Total Participants:*",
-      "totalPerParticipant": "💵 *Total per Participant:*",
-      "balances": "📊 *Balances*",
-      "paymentDetails": "➡️ *Payments*",
-      "paymentDetails2": "pays to",
-      "anonymousPayment": "👤 *Those who did not pay should pay to*"
+      "dividizky": "*Dividizky*",
+      "totalExpense": "Total:",
+      "totalParticipants": "People:",
+      "totalPerParticipant": "Each person pays:",
+      "balances": "*Balances*",
+      "paymentDetails": "*Who pays whom*",
+      "paymentDetails2": "pays",
+      "anonymousPayment": "Someone pays"
     }
   },
   "FormComponent": {
@@ -30,7 +25,7 @@
     "cardDescription": "Easily calculate shared expenses.",
     "namePlaceholder": "Name",
     "expensePlaceholder": "Expense",
-    "addPersonButton": "Add Person",
+    "addPersonButton": "Add person",
     "personNotPayLabel": "Number of non-paying participants:",
     "errors": {
       "fillFields": "Please fill all the fields before adding a person",
@@ -40,7 +35,7 @@
     "calculateButton": "Calculate"
   },
   "Welcome": {
-    "createdBy": "Created By ",
+    "createdBy": "Created by ",
     "izky": "Izky"
   }
 }

@@ -1,12 +1,5 @@
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 
 import { Separator } from '@/components/ui/separator';
 import {
@@ -22,9 +15,7 @@ import { useTranslations } from 'next-intl';
 const Results = ({ result, setResult, setPeople }: ResultProps) => {
   const t = useTranslations('ResultsComponent');
   const whatsappTexts = {
-    orderizky: t('generateWhatsAppMessage.orderizky'),
-    date: t('generateWhatsAppMessage.date'),
-    orderDetails: t('generateWhatsAppMessage.orderDetails'),
+    dividizky: t('generateWhatsAppMessage.dividizky'),
     totalExpense: t('generateWhatsAppMessage.totalExpense'),
     totalParticipants: t('generateWhatsAppMessage.totalParticipants'),
     totalPerParticipant: t('generateWhatsAppMessage.totalPerParticipant'),
@@ -71,15 +62,11 @@ const Results = ({ result, setResult, setPeople }: ResultProps) => {
     <Card className='overflow-hidden border-dashed border-2 shadow-none w-[300px] sm:w-96 '>
       <CardHeader className='flex flex-row items-start bg-muted/50'>
         <div className='grid gap-0.5'>
-          <CardTitle className='group flex items-center gap-2 text-lg'>{t('orderizky')}</CardTitle>
-          <CardDescription>
-            {t('date')}: {new Date().toLocaleDateString()}
-          </CardDescription>
+          <CardTitle className='group flex items-center gap-2 text-lg'>{t('dividizky')}</CardTitle>
         </div>
       </CardHeader>
       <CardContent className='p-6 text-sm'>
         <div className='grid gap-3'>
-          <div className='font-semibold'>{t('orderDetails')}</div>
           <ul className='grid gap-3'>
             {details.map((detail) => (
               <li key={detail.title} className='flex items-center justify-between'>

@@ -179,9 +179,7 @@ export const toCapitalize = (str: string) => str[0].toUpperCase() + str.slice(1)
 export const generateWhatsAppMessage = (
   result: ExpenseResult,
   t: {
-    orderizky: string;
-    date: string;
-    orderDetails: string;
+    dividizky: string;
     totalExpense: string;
     totalParticipants: string;
     totalPerParticipant: string;
@@ -193,14 +191,11 @@ export const generateWhatsAppMessage = (
 ) => {
   const lineSeparator = '\n';
 
-  let orderDetails =
-    `${t.orderizky}\n${t.date} ${new Date().toLocaleDateString()}${lineSeparator}${lineSeparator}` +
-    `${t.orderDetails}${lineSeparator}` +
+  let message =
+    `${t.dividizky}${lineSeparator}${lineSeparator}` +
     `${t.totalExpense} ${formattedAmount(result.totalExpense)}${lineSeparator}` +
     `${t.totalParticipants} ${result.numberOfPeople}${lineSeparator}` +
-    `${t.totalPerParticipant} ${formattedAmount(
-      result.perPersonExpense
-    )}${lineSeparator}${lineSeparator}` +
+    `${t.totalPerParticipant} ${formattedAmount(result.perPersonExpense)}${lineSeparator}${lineSeparator}` +
     `${t.balances}${lineSeparator}` +
     result.balances
       .filter((balance) => balance.name !== 'Anónimo')
@@ -216,19 +211,21 @@ export const generateWhatsAppMessage = (
       .filter((payment) => payment.from !== 'Anónimo')
       .map(
         (payment) =>
-          `➡️ ${toCapitalize(payment.from)} ${t.paymentDetails2} ${toCapitalize(
+          `• ${toCapitalize(payment.from)} ${t.paymentDetails2} ${toCapitalize(
             payment.to
           )} ${formattedAmount(payment.amount)}`
       )
       .join(lineSeparator);
 
   if (result.payments.some((payment) => payment.from === 'Anónimo')) {
-    orderDetails += `${lineSeparator}${lineSeparator}${t.anonymousPayment} *_${toCapitalize(
+    message += `${lineSeparator}${lineSeparator}${t.anonymousPayment} ${toCapitalize(
       result.payments[0].to
-    )}_ ${formattedAmount(result.perPersonExpense)}*`;
+    )} ${formattedAmount(result.perPersonExpense)}`;
   }
 
-  return orderDetails;
+  message += `${lineSeparator}${lineSeparator}Calculado con dividizky.izky.dev`;
+
+  return message;
 };
 
 export const validateInput = (people: Person[]): boolean => {
