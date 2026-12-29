@@ -1,110 +1,80 @@
 'use client';
-import { useState } from 'react';
-import { useTranslations } from 'next-intl';
-import { Controller, useForm, useWatch } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
+
+import { useRef, useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { Divide, PersonStanding, Trash } from 'lucide-react';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './ui/card';
-import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
+import { parseAmount, parseCount } from '@/lib/parse';
 import {
-  emptyForm,
-  FormProps,
-  FormValues,
-  getFormSchema,
-  validateInput,
-  maskAmount,
-} from '@/lib/utils';
+  amountErrorMessage,
+  amountSeparatorMessage,
+  countErrorMessage,
+  formErrorMessage,
+  isMalformedAmount,
+  nameErrorMessage,
+  validateForm,
+  type FormErrors,
+  type Row,
+} from '@/lib/validate';
+import type { Locale } from '@/lib/locale';
 
-export default function FormComponent({ people, setPeople, calculate }: FormProps) {
-  const [formattedExpenses, setFormattedExpenses] = useState<{ [index: number]: string }>({});
+type Props = {
+  rows: Row[];
+  setRows: (rows: Row[]) => void;
+  anon: string;
+  setAnon: (anon: string) => void;
+  calculate: (rows: Row[], anon: string) => ReturnType<typeof validateForm>;
+};
+
+export default function FormComponent({ rows, setRows, anon, setAnon, calculate }: Props) {
   const t = useTranslations('FormComponent');
-  const formSchema = getFormSchema();
+  const locale = useLocale() as Locale;
+  const [errors, setErrors] = useState<FormErrors | null>(null);
+  const firstField = useRef<HTMLInputElement>(null);
 
-  const form = useForm<FormValues>({
-    resolver: zodResolver(formSchema) as never,
-    defaultValues: {
-      people,
-      additionalPeople: 0,
-    },
-  });
+  const updateRow = (index: number, patch: Partial<Row>) => {
+    const next = rows.map((row, i) => (i === index ? { ...row, ...patch } : row));
+    setRows(next);
+  };
 
-  const peopleWatcher = useWatch({ control: form.control, name: 'people' }) ?? people;
-
-  const handleAddPerson = async (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.stopPropagation();
+  const handleAdd = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
+    setRows([...rows, { name: '', paid: '' }]);
+  };
 
-    if (!validateInput(peopleWatcher)) {
-      form.setError('people', {
-        type: 'manual',
-        message: t('errors.fillFields'),
-      });
+  const handleRemove = (index: number, event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    if (rows.length === 1) {
+      setRows([{ name: '', paid: '' }]);
       return;
     }
-    const newPeople = [...peopleWatcher, { name: '', expense: 0 }];
-    setPeople(newPeople);
-    form.setValue('people', newPeople);
-    setFormattedExpenses((prev) => ({
-      ...prev,
-      [newPeople.length - 1]: maskAmount(''),
-    }));
+    setRows(rows.filter((_, i) => i !== index));
   };
 
-  const handleRemovePerson = (index: number, event: React.MouseEvent<HTMLButtonElement>) => {
-    event.stopPropagation();
+  const handleClear = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
-
-    if (peopleWatcher.length > 1) {
-      const newPeople = peopleWatcher.filter((_, i) => i !== index);
-      setPeople(newPeople);
-      form.setValue('people', newPeople);
-
-      setFormattedExpenses((prev) => {
-        const updated = { ...prev };
-        // Ajusta los índices restantes
-        const newFormattedExpenses: { [index: number]: string } = {};
-        Object.keys(updated).forEach((key) => {
-          const keyIndex = parseInt(key);
-          if (keyIndex > index) {
-            newFormattedExpenses[keyIndex - 1] = updated[keyIndex];
-          } else if (keyIndex < index) {
-            newFormattedExpenses[keyIndex] = updated[keyIndex];
-          }
-        });
-        return newFormattedExpenses;
-      });
-    }
+    setRows([{ name: '', paid: '' }]);
+    setAnon('0');
+    setErrors(null);
   };
 
-  const handleRemoveAll = (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.stopPropagation();
+  const onSubmit = (event: React.FormEvent) => {
     event.preventDefault();
-    setPeople(emptyForm);
-
-    form.reset({
-      people: emptyForm,
-      additionalPeople: 0,
-    });
-
-    setFormattedExpenses({});
-  };
-
-  const onSubmit = async (values: FormValues) => {
-    const { people, additionalPeople } = values;
-    const totalPeople = people.length + additionalPeople;
-
-    if (totalPeople < 2) {
-      form.setError('additionalPeople', {
-        type: 'manual',
-        message: t('errors.minimumPeople'),
-      });
+    const result = calculate(rows, anon);
+    if (!result.ok) {
+      setErrors(result.errors);
+      firstField.current?.focus();
       return;
-    } else {
-      calculate(values);
     }
+    setErrors(null);
+  };
+
+  const paidMessage = (error: NonNullable<FormErrors['rows'][number]['paid']>, raw: string) => {
+    if (error === 'invalid' && isMalformedAmount(error, raw)) return amountSeparatorMessage(locale);
+    return amountErrorMessage(error, locale);
   };
 
   return (
@@ -116,81 +86,108 @@ export default function FormComponent({ people, setPeople, calculate }: FormProp
         </div>
         <CardDescription>{t('cardDescription')}</CardDescription>
       </CardHeader>
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
-          <CardContent className='space-y-4'>
-            {peopleWatcher.map((_, index) => (
-              <div key={index} className='flex gap-1 sm:gap-4'>
-                <FormField
-                  control={form.control}
-                  name={`people.${index}.name`}
-                  render={({ field }) => (
-                    <FormItem className='w-2/3'>
-                      <FormControl>
-                        <Input {...field} placeholder={t('namePlaceholder')} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
+      <form onSubmit={onSubmit}>
+        <CardContent className='space-y-4'>
+          {errors?.form ? <p className='text-sm text-destructive'>{formErrorMessage(errors.form, locale)}</p> : null}
+          {errors?.summary && !errors.form ? (
+            <p className='text-sm text-destructive' role='alert'>
+              {locale === 'en' ? 'Check the highlighted fields.' : 'Revisá los campos marcados.'}
+            </p>
+          ) : null}
+          {rows.map((row, index) => (
+            <div key={index} className='flex gap-1 sm:gap-4'>
+              <div className='w-2/3 space-y-1'>
+                <Label className='sr-only' htmlFor={`name-${index}`}>
+                  {t('namePlaceholder')}
+                </Label>
+                <Input
+                  ref={index === 0 ? firstField : undefined}
+                  id={`name-${index}`}
+                  value={row.name}
+                  placeholder={t('namePlaceholder')}
+                  aria-invalid={!!errors?.rows[index]?.name}
+                  onChange={(e) => updateRow(index, { name: e.target.value })}
                 />
-                <Controller
-                  control={form.control}
-                  name={`people.${index}.expense`}
-                  render={({ field }) => (
-                    <FormItem className='w-1/3'>
-                      <FormControl>
-                        <Input
-                          type='tel'
-                          placeholder={t('expensePlaceholder')}
-                          value={formattedExpenses[index] || ''}
-                          onChange={(e) => {
-                            const rawValue = e.target.value.replace(/[^\d.]/g, '');
-                            field.onChange(rawValue);
-                            setFormattedExpenses((prev) => ({
-                              ...prev,
-                              [index]: maskAmount(rawValue),
-                            }));
-                          }}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <Button variant='outline' size='icon' onClick={(e) => handleRemovePerson(index, e)}>
-                  <Trash className='h-4 w-4' />
-                </Button>
+                {errors?.rows[index]?.name ? (
+                  <p className='text-xs text-destructive'>{nameErrorMessage(errors.rows[index].name!, locale)}</p>
+                ) : null}
               </div>
-            ))}
-            <Button onClick={(e) => handleAddPerson(e)} variant='outline' className=' w-full'>
-              + {t('addPersonButton')}
-            </Button>
-            <FormMessage>{form.formState.errors.people?.message}</FormMessage>
-            <div className='flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-4'>
-              <Label className='text-center sm:text-left sm:w-2/3'>{t('personNotPayLabel')}</Label>
-              <FormField
-                control={form.control}
-                name='additionalPeople'
-                render={({ field }) => (
-                  <FormItem className='w-full sm:w-1/3'>
-                    <FormControl>
-                      <Input {...field} type='tel' />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <PersonStanding className='hidden sm:block sm:mx-1 h-6 w-6' />
+              <div className='w-1/3 space-y-1'>
+                <Label className='sr-only' htmlFor={`paid-${index}`}>
+                  {t('expensePlaceholder')}
+                </Label>
+                <Input
+                  id={`paid-${index}`}
+                  inputMode='decimal'
+                  autoComplete='off'
+                  placeholder={t('expensePlaceholder')}
+                  value={row.paid}
+                  aria-invalid={!!errors?.rows[index]?.paid}
+                  onChange={(e) => updateRow(index, { paid: e.target.value })}
+                  onBlur={() => {
+                    const parsed = parseAmount(row.paid, locale);
+                    if (parsed.ok && row.paid.trim() !== '') {
+                      const formatted =
+                        locale === 'en'
+                          ? (parsed.cents / 100).toLocaleString('en-US', {
+                              minimumFractionDigits: 2,
+                              maximumFractionDigits: 2,
+                            })
+                          : (parsed.cents / 100).toLocaleString('es-AR', {
+                              minimumFractionDigits: 2,
+                              maximumFractionDigits: 2,
+                            });
+                      updateRow(index, { paid: formatted });
+                    }
+                  }}
+                />
+                {errors?.rows[index]?.paid ? (
+                  <p className='text-xs text-destructive'>{paidMessage(errors.rows[index].paid!, row.paid)}</p>
+                ) : null}
+              </div>
+              <Button
+                variant='outline'
+                size='icon'
+                type='button'
+                aria-label={`${locale === 'en' ? 'Remove' : 'Quitar a'} ${row.name || t('namePlaceholder')}`}
+                onClick={(e) => handleRemove(index, e)}
+              >
+                <Trash className='h-4 w-4' />
+              </Button>
             </div>
-          </CardContent>
-          <CardFooter className='flex justify-between'>
-            <Button type='button' variant='destructive' onClick={(e) => handleRemoveAll(e)}>
-              {t('clearButton')}
-            </Button>
-            <Button type='submit'>{t('calculateButton')}</Button>
-          </CardFooter>
-        </form>
-      </Form>
+          ))}
+          <Button onClick={handleAdd} type='button' variant='outline' className='w-full'>
+            + {t('addPersonButton')}
+          </Button>
+          <div className='flex flex-col sm:flex-row items-center justify-between gap-4'>
+            <Label className='text-center sm:text-left sm:w-2/3' htmlFor='anon'>
+              {t('personNotPayLabel')}
+            </Label>
+            <Input
+              id='anon'
+              className='w-full sm:w-1/3'
+              inputMode='numeric'
+              value={anon}
+              aria-invalid={!!errors?.anon}
+              onChange={(e) => setAnon(e.target.value)}
+              onBlur={() => {
+                const parsed = parseCount(anon);
+                if (parsed.ok) setAnon(String(parsed.n));
+              }}
+            />
+            <PersonStanding className='hidden sm:block sm:mx-1 h-6 w-6' />
+          </div>
+          {errors?.anon ? (
+            <p className='text-xs text-destructive text-right'>{countErrorMessage(errors.anon, locale)}</p>
+          ) : null}
+        </CardContent>
+        <CardFooter className='flex justify-between'>
+          <Button type='button' variant='destructive' onClick={handleClear}>
+            {t('clearButton')}
+          </Button>
+          <Button type='submit'>{t('calculateButton')}</Button>
+        </CardFooter>
+      </form>
     </Card>
   );
 }
