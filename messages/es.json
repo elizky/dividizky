@@ -1,46 +1,89 @@
 {
-  "ResultsComponent": {
-    "orderizky": "Orderizky",
-    "date": "Fecha",
-    "orderDetails": "Detalles del Pedido",
-    "totalExpense": "Gasto Total",
-    "totalParticipants": "Participantes Totales",
-    "totalPerParticipant": "Total por Participante",
-    "balances": "Balances",
-    "dividizky": "Dividizky",
-    "paymentDetails": "le paga a",
-    "anonymousPayment": "Aquellos que no pagaron deben pagar a",
-    "clearButton": "Limpiar",
-    "shareButton": "Compartir",
-    "generateWhatsAppMessage": {
-      "orderizky": "📋 *Orderizky*",
-      "date": "📅 *Fecha:*",
-      "orderDetails": "📋 *Detalles del Pedido*",
-      "totalExpense": "💰 *Gasto Total:*",
-      "totalParticipants": "👥 *Participantes Totales:*",
-      "totalPerParticipant": "💵 *Total por Participante:*",
-      "balances": "📊 *Balances*",
-      "paymentDetails": "➡️ *Pagos*",
-      "paymentDetails2": "le paga a",
-      "anonymousPayment": "👤 *Aquellos que no pagaron deben pagar a*"
-    }
+  "meta": {
+    "title": "Dividizky — Dividí gastos entre amigos",
+    "description": "Dividí gastos entre un grupo. Cargá quién pagó y cuánto; Dividizky te dice quién le paga a quién.",
+    "keywords": "dividir gastos, repartir cuentas, expense splitter, who paid what, gastos compartidos"
   },
-  "FormComponent": {
-    "dividizkyTitle": "Dividizky",
-    "cardDescription": "Calcula los gastos compartidos fácilmente.",
-    "namePlaceholder": "Nombre",
-    "expensePlaceholder": "Gasto",
-    "addPersonButton": "Agregar Persona",
-    "personNotPayLabel": "Número de participantes que no pagaron:",
-    "errors": {
-      "fillFields": "Por favor, completa todos los campos antes de agregar una persona",
-      "minimumPeople": "Por favor, asegúrate de que haya al menos una persona que pague y un total de al menos dos participantes."
-    },
-    "clearButton": "Limpiar",
-    "calculateButton": "Calcular"
+  "Seo": {
+    "howTitle": "Cómo funciona",
+    "howBody": "Dividizky reparte un gasto entre las personas que participaron. No necesitás registrarte: el cálculo se hace en tu navegador. Los nombres y montos quedan solo en este navegador.",
+    "how1": "Anotá quién pagó y cuánto, en pesos.",
+    "how2": "Si alguien no pagó, anotalo con 0 o sumalo en Personas sin nombre que no pagaron.",
+    "how3": "Calculá y compartí el resultado copiándolo o enviándolo por WhatsApp."
   },
-  "Welcome": {
-    "createdBy": "Creado por ",
+  "NotFound": {
+    "title": "Esta página no existe",
+    "body": "El enlace está mal o la página se movió.",
+    "home": "Volver a Dividizky"
+  },
+  "Header": {
+    "brand": "Dividizky",
+    "language": "Idioma / Language"
+  },
+  "Footer": {
+    "createdBy": "Creado por",
     "izky": "Izky"
+  },
+  "Load": {
+    "title": "Dividí los gastos",
+    "lead": "Cargá quién pagó y cuánto. Te decimos quién le paga a quién.",
+    "draft": "Retomamos lo que habías cargado. Los nombres y montos quedan solo en este navegador.",
+    "whoPaid": "Quién pagó",
+    "peopleCount": "{count, plural, one {# persona} other {# personas}}",
+    "name": "Nombre",
+    "paid": "Pagó",
+    "namePlaceholder": "Nombre",
+    "paidPlaceholder": "0,00",
+    "remove": "Quitar a {name}",
+    "removeRow": "Quitar fila {row}, {name}",
+    "nameRow": "Nombre, fila {row}",
+    "paidRow": "Pagó, fila {row}",
+    "add": "Agregar persona",
+    "anonTitle": "Personas sin nombre que no pagaron",
+    "anonHelp": "Cuentan en la división, pero no pagaron nada.",
+    "anonField": "Personas sin nombre que no pagaron",
+    "minus": "Restar una persona",
+    "plus": "Sumar una persona",
+    "calculate": "Calcular",
+    "startOver": "Empezar de nuevo",
+    "summary": "Revisá los campos marcados.",
+    "confirmTitle": "¿Empezar de nuevo?",
+    "confirmBody": "Se borra lo que cargaste.",
+    "confirmCancel": "Cancelar",
+    "confirmAction": "Empezar de nuevo"
+  },
+  "Result": {
+    "each": "Cada persona pone",
+    "total": "Total",
+    "people": "Personas",
+    "whoPays": "Quién le paga a quién",
+    "balances": "Saldos",
+    "paid": "pagó {amount}",
+    "whatsapp": "Compartir por WhatsApp",
+    "edit": "Editar",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copiedStatus": "Resumen copiado",
+    "copyError": "No se pudo copiar. Probá compartir por WhatsApp.",
+    "startOver": "Empezar de nuevo",
+    "settled": "Están a mano: nadie le debe a nadie.",
+    "anonNoteSame": "{count, plural, one {# persona sin nombre pone {amount}} other {# personas sin nombre ponen {amount} cada una.}}"
+  },
+  "Errors": {
+    "nameEmpty": "Escribí un nombre.",
+    "nameTooLong": "Usá hasta 40 caracteres.",
+    "nameInvalid": "El nombre tiene caracteres que no se pueden usar.",
+    "amountEmpty": "Ingresá cuánto pagó. Si no pagó, poné 0.",
+    "amountNegative": "El monto no puede ser negativo.",
+    "amountDecimals": "Usá hasta 2 decimales.",
+    "amountInvalid": "Usá solo números, por ejemplo 10.000,50.",
+    "amountSeparators": "Revisá el monto, por ejemplo 10.000,50.",
+    "amountTooBig": "El monto máximo es 999.999.999,99.",
+    "countInteger": "Ingresá un número entero.",
+    "countNegative": "No puede ser negativo.",
+    "countTooBig": "Como máximo 50.",
+    "minPeople": "Agregá al menos 2 participantes para dividir.",
+    "zeroTotal": "Nadie pagó nada todavía.",
+    "tooManyNamed": "Podés cargar hasta 50 personas."
   }
 }

@@ -1,46 +1,89 @@
 {
-  "ResultsComponent": {
-    "orderizky": "Orderizky",
-    "date": "Date",
-    "orderDetails": "Order Details",
-    "totalExpense": "Total Expense",
-    "totalParticipants": "Total Participants",
-    "totalPerParticipant": "Total per Participant",
-    "balances": "Balances",
-    "dividizky": "Dividizky",
-    "paymentDetails": "pays to",
-    "anonymousPayment": "Those who did not pay should pay to",
-    "clearButton": "Clear",
-    "shareButton": "Share",
-    "generateWhatsAppMessage": {
-      "orderizky": "📋 *Orderizky*",
-      "date": "📅 *Date:*",
-      "orderDetails": "📋 *Order Details*",
-      "totalExpense": "💰 *Total Expense:*",
-      "totalParticipants": "👥 *Total Participants:*",
-      "totalPerParticipant": "💵 *Total per Participant:*",
-      "balances": "📊 *Balances*",
-      "paymentDetails": "➡️ *Payments*",
-      "paymentDetails2": "pays to",
-      "anonymousPayment": "👤 *Those who did not pay should pay to*"
-    }
+  "meta": {
+    "title": "Dividizky — Split expenses among friends",
+    "description": "Split expenses in a group. Add who paid and how much; Dividizky tells you who pays whom.",
+    "keywords": "split expenses, bill splitter, expense splitter, who paid what, shared costs"
   },
-  "FormComponent": {
-    "dividizkyTitle": "Dividizky",
-    "cardDescription": "Easily calculate shared expenses.",
-    "namePlaceholder": "Name",
-    "expensePlaceholder": "Expense",
-    "addPersonButton": "Add Person",
-    "personNotPayLabel": "Number of non-paying participants:",
-    "errors": {
-      "fillFields": "Please fill all the fields before adding a person",
-      "minimumPeople": "Please ensure there is at least one paying person and a total of at least two participants."
-    },
-    "clearButton": "Clear",
-    "calculateButton": "Calculate"
+  "Seo": {
+    "howTitle": "How it works",
+    "howBody": "Dividizky splits an expense among the people who took part. You don't need to sign up: the math runs in your browser. Names and amounts stay on this browser only.",
+    "how1": "Enter who paid and how much, in pesos.",
+    "how2": "If someone didn't pay, enter 0 or add them under Unnamed people who did not pay.",
+    "how3": "Calculate, then copy the result or send it on WhatsApp."
   },
-  "Welcome": {
-    "createdBy": "Created By ",
+  "NotFound": {
+    "title": "This page doesn’t exist",
+    "body": "The link is wrong or the page moved.",
+    "home": "Back to Dividizky"
+  },
+  "Header": {
+    "brand": "Dividizky",
+    "language": "Idioma / Language"
+  },
+  "Footer": {
+    "createdBy": "Created by",
     "izky": "Izky"
+  },
+  "Load": {
+    "title": "Split the expenses",
+    "lead": "Add who paid and how much. We tell you who pays whom.",
+    "draft": "We restored what you had entered. Names and amounts stay on this browser only.",
+    "whoPaid": "Who paid",
+    "peopleCount": "{count, plural, one {# person} other {# people}}",
+    "name": "Name",
+    "paid": "Paid",
+    "namePlaceholder": "Name",
+    "paidPlaceholder": "0.00",
+    "remove": "Remove {name}",
+    "removeRow": "Remove row {row}, {name}",
+    "nameRow": "Name, row {row}",
+    "paidRow": "Paid, row {row}",
+    "add": "Add person",
+    "anonTitle": "Unnamed people who did not pay",
+    "anonHelp": "They count in the split, but paid nothing.",
+    "anonField": "Unnamed people who did not pay",
+    "minus": "Remove one person",
+    "plus": "Add one person",
+    "calculate": "Calculate",
+    "startOver": "Start over",
+    "summary": "Check the highlighted fields.",
+    "confirmTitle": "Start over?",
+    "confirmBody": "This clears what you entered.",
+    "confirmCancel": "Cancel",
+    "confirmAction": "Start over"
+  },
+  "Result": {
+    "each": "Each person pays",
+    "total": "Total",
+    "people": "People",
+    "whoPays": "Who pays whom",
+    "balances": "Balances",
+    "paid": "paid {amount}",
+    "whatsapp": "Share on WhatsApp",
+    "edit": "Edit",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copiedStatus": "Summary copied",
+    "copyError": "Couldn’t copy. Try sharing on WhatsApp.",
+    "startOver": "Start over",
+    "settled": "All settled: nobody owes anything.",
+    "anonNoteSame": "{count, plural, one {# unnamed person pays {amount}} other {# unnamed people pay {amount} each.}}"
+  },
+  "Errors": {
+    "nameEmpty": "Enter a name.",
+    "nameTooLong": "Use up to 40 characters.",
+    "nameInvalid": "The name contains characters that can't be used.",
+    "amountEmpty": "Enter how much they paid, or 0.",
+    "amountNegative": "The amount can't be negative.",
+    "amountDecimals": "Use up to 2 decimals.",
+    "amountInvalid": "Use numbers only, for example 10,000.50.",
+    "amountSeparators": "Check the amount, for example 10,000.50.",
+    "amountTooBig": "The maximum amount is 999,999,999.99.",
+    "countInteger": "Enter a whole number.",
+    "countNegative": "Can't be negative.",
+    "countTooBig": "50 at most.",
+    "minPeople": "Add at least 2 participants to split.",
+    "zeroTotal": "Nobody has paid anything yet.",
+    "tooManyNamed": "You can add up to 50 people."
   }
 }
